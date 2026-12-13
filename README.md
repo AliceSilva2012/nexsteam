@@ -77,6 +77,30 @@ flowchart LR
 
 ---
 
+## 📸 Demonstração das Funcionalidades
+
+### 1. Catálogo Dinâmico & Banner Hero
+A tela inicial sorteia automaticamente um título com trailer oficial para o destaque principal (**Banner Hero**) e organiza filmes, séries e animes em fileiras horizontais consumidas da **Wikipedia REST API** e **TVMaze API**.
+
+![alt text](image.png)
+
+### 2. Modal de Detalhes, Trailer & Tradução Sob Demanda
+Ao clicar na capa de qualquer card, um modal interativo exibe o player oficial do **YouTube** (`iframe`) e a sinopse completa. O botão **Traduzir Sinopse** consulta a rota `POST /api/traduzir` (integrada à **MyMemory API**) e faz cache da tradução na sessão para alternar instantaneamente entre inglês e português.
+
+![alt text](image-1.png)
+
+### 3. Persistência da `+ Minha Lista` (CRUD em JSON)
+O usuário pode adicionar ou remover títulos diretamente pelos cards, pelo Banner Hero ou por dentro do Modal. Cada alteração dispara `POST /api/favoritos` ou `DELETE /api/favoritos/:id`, sincronizando o estado visual (`+ Minha Lista` ↔ `✓ Na Lista`) e gravando os dados no arquivo local `favoritos.json` via módulo `fs`.
+
+![alt text](image-2.png)
+
+### 4. Busca Instantânea & Filtros por Categoria
+A barra de pesquisa no topo filtra todo o catálogo em tempo real enquanto o usuário digita, ignorando maiúsculas e acentos (`normalize('NFD')`), enquanto o menu lateral permite alternar entre **Início**, **Minha Lista**, **Animes**, **Filmes** e **Séries**.
+
+![alt text](image-3.png)
+
+---
+
 ## 🛠️ Tecnologias Utilizadas
 
 - **Node.js & Express.js:** Servidor HTTP, criação de rotas REST (`GET`, `POST`, `DELETE`), middlewares (`express.json` e `express.static`) e módulos nativos (`fs` e `path`).
