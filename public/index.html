@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>NexSteam</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="layout-app">
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <h1>NexSteam</h1>
+      </div>
+
+      <div class="perfil-usuario">
+        <div class="avatar">A</div>
+        <div class="perfil-info">
+          <strong>Alice</strong>
+          <span>Perfil Pessoal</span>
+        </div>
+      </div>
+
+      <nav class="menu-nav">
+        <button class="menu-item ativo" data-filtro="todos">Início</button>
+        <button class="menu-item" data-filtro="minha-lista">Minha Lista</button>
+        <button class="menu-item" data-filtro="Animes">Animes</button>
+        <button class="menu-item" data-filtro="Filmes">Filmes</button>
+        <button class="menu-item" data-filtro="Séries">Séries</button>
+      </nav>
+    </aside>
+
+    <main class="conteudo-principal">
+            <header class="topo-catalogo">
+        <div>
+          <h2 id="titulo-pagina">Início</h2>
+          <p>A plataforma de streaming de séries, filmes, desenhos, animações, animes e tudo que você ama em um só lugar!</p>
+        </div>
+
+        <div class="caixa-busca">
+          <input 
+            type="text" 
+            id="campo-busca" 
+            placeholder="Buscar filme, série ou anime..." 
+            autocomplete="off">
+          <button id="btn-limpar-busca" class="btn-limpar-busca oculto" title="Limpar busca">&times;</button>
+        </div>
+      </header>
+      <section id="banner-hero" class="hero-banner oculto">
+        <div class="hero-conteudo">
+          <span class="hero-tag">EM DESTAQUE</span>
+          <h2 id="hero-titulo"></h2>
+          <p id="hero-sinopse"></p>
+          <div class="hero-botoes">
+            <button id="hero-btn-trailer" class="btn-hero-primario">▶ Assistir Trailer</button>
+            <button id="hero-btn-lista" class="btn-hero-secundario">+ Minha Lista</button>
+            <button id="hero-btn-trocar" class="btn-hero-secundario">↻ Outro Destaque</button>
+          </div>
+        </div>
+        <div class="hero-poster">
+          <img id="hero-img" src="" alt="Destaque">
+        </div>
+      </section>
+
+      <div id="catalogo"></div>
+    </main>
+  </div>
+
+  <div id="modal-detalhes" class="modal-fundo oculto">
+    <div class="modal-caixa">
+      <button id="fechar-modal" class="btn-fechar-modal">&times;</button>
+      
+      <div id="modal-player" class="modal-video"></div>
+
+      <div class="modal-corpo">
+        <h2 id="modal-titulo"></h2>
+        <p id="modal-sinopse"></p>
+        <div class="modal-acoes">
+          <button id="modal-btn-lista" class="btn-lista">+ Minha Lista</button>
+          <button id="modal-btn-traduzir" class="btn-traduzir">Traduzir Sinopse</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
