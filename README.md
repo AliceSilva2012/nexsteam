@@ -115,6 +115,14 @@ A barra de pesquisa no topo filtra todo o catálogo em tempo real enquanto o usu
 
 ---
 
+## 🌎 Teste meu projeto no seu navegador!
+
+- ** 🔗 NexSteam:** [VEJA ESTE PROJETO NO SEU NAVEGADOR!](https://nexsteam.onrender.com)
+
+> ⚠️ *Nota: Por estar hospedado no plano gratuito do Render, o servidor entra em suspensão após 15 minutos sem acessos. No primeiro carregamento após esse tempo, aguarde cerca de 50 segundos para a instância iniciar.*
+
+---
+
 ## 🚀 Como Executar o Projeto Localmente
 
 Caso queira clonar o projeto e rodar o código diretamente na sua máquina, siga os passos abaixo:
