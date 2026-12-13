@@ -5,22 +5,37 @@ const fs = require('fs'); //módulo nativo do Node para ler e gravar arquivos: o
 const path = require('path'); //ajuda a montar caminhos de arquivos sem erro: o path (Path System), que serve pra montar caminhos de arquivos e rodar lisinho, independente do sistema operacional
 const app = express(); //cria o servidor
 
-app.use(express.static('public')); //entrega automaticamente os arquivos da pasta public
+const pastaPublic = path.join(__dirname, 'public');
+app.use(express.static(pastaPublic)); //entrega automaticamente os arquivos da pasta public
 app.use(express.json()); //permite que o servidor receba dados em JSON do front-end
 
-const ARQUIVO_FAVORITOS = path.join(__dirname, 'favoritos.json');
+app.get('/', (req, res) => {
+    res.sendFile(path.join(pastaPublic, 'index.html'));
+});
+
+const ARQUIVO_FAVORITOS = process.env.VERCEL
+    ? path.join('/tmp', 'favoritos.json')
+    : path.join(__dirname, 'favoritos.json');
 
 // Funções auxiliares do "banco de dados" em JSON (não é nada relacionado a SQL, é um arquivo JSON local)
 function lerFavoritos() {
-    if (!fs.existsSync(ARQUIVO_FAVORITOS)) {
-        fs.writeFileSync(ARQUIVO_FAVORITOS, '[]', 'utf-8');
+    try {
+        if (!fs.existsSync(ARQUIVO_FAVORITOS)) {
+            fs.writeFileSync(ARQUIVO_FAVORITOS, '[]', 'utf-8');
+        }
+        const conteudo = fs.readFileSync(ARQUIVO_FAVORITOS, 'utf-8');
+        return JSON.parse(conteudo);
+    } catch {
+        return [];
     }
-    const conteudo = fs.readFileSync(ARQUIVO_FAVORITOS, 'utf-8');
-    return JSON.parse(conteudo);
 }
 
 function salvarFavoritos(lista) {
-    fs.writeFileSync(ARQUIVO_FAVORITOS, JSON.stringify(lista, null, 2), 'utf-8');
+    try {
+        fs.writeFileSync(ARQUIVO_FAVORITOS, JSON.stringify(lista, null, 2), 'utf-8');
+    } catch (erro) {
+        console.warn('Aviso ao salvar favoritos:', erro.message);
+    }
 }
 
 let cacheCatalogo = null;
@@ -260,6 +275,11 @@ app.post('/api/traduzir', async (req, res) => { //tradutor de inglês pra portug
     }
 });
 
-app.listen(3000, () => {
-    console.log('BOOOOOOOOOORAA, TÁ RODANDO! Servidor online em http://localhost:3000');
-});
+if (!process.env.VERCEL) {
+    const PORT = process.env.PORT || 3000;
+    app.listen(PORT, () => {
+        console.log(`BOOOOOOOOOORAA, TÁ RODANDO! Servidor online em http://localhost:${PORT}`);
+    });
+}
+
+module.exports = app;
