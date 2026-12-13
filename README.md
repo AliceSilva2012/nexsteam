@@ -1,6 +1,6 @@
 # NexSteam 🎬🍿
 
-*imagem que vou por depois
+<img width="1440" height="900" alt="image" src="https://github.com/user-attachments/assets/fe2604a9-4baf-472a-a088-724bb60e97e7" />
 
 ![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
 ![Express.js](https://img.shields.io/badge/Express.js-000000?style=for-the-badge&logo=express&logoColor=white)
