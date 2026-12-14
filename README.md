@@ -82,12 +82,12 @@ flowchart LR
 ### 1. Catálogo Dinâmico & Banner Hero
 A tela inicial sorteia automaticamente um título com trailer oficial para o destaque principal (**Banner Hero**) e organiza filmes, séries e animes em fileiras horizontais consumidas da **Wikipedia REST API** e **TVMaze API**.
 
-![alt text](image.png)
+<img width="1208" height="399" alt="image" src="https://github.com/user-attachments/assets/81c7f760-9cc8-431c-b035-18f5c1822e5c" />
 
 ### 2. Modal de Detalhes, Trailer & Tradução Sob Demanda
 Ao clicar na capa de qualquer card, um modal interativo exibe o player oficial do **YouTube** (`iframe`) e a sinopse completa. O botão **Traduzir Sinopse** consulta a rota `POST /api/traduzir` (integrada à **MyMemory API**) e faz cache da tradução na sessão para alternar instantaneamente entre inglês e português.
 
-![alt text](image-1.png)
+<img width="791" height="743" alt="image" src="https://github.com/user-attachments/assets/ddf9a16f-f700-4bd4-a1e0-f4445a16a16d" />
 
 ### 3. Persistência da `+ Minha Lista` (CRUD em JSON)
 O usuário pode adicionar ou remover títulos diretamente pelos cards, pelo Banner Hero ou por dentro do Modal. Cada alteração dispara `POST /api/favoritos` ou `DELETE /api/favoritos/:id`, sincronizando o estado visual (`+ Minha Lista` ↔ `✓ Na Lista`) e gravando os dados no arquivo local `favoritos.json` via módulo `fs`.
@@ -95,12 +95,12 @@ O usuário pode adicionar ou remover títulos diretamente pelos cards, pelo Bann
 > [!IMPORTANT]
 > **Modo demonstração (Vercel):** Os itens adicionados à lista são temporários, pois a hospedagem serverless não permite gravação permanente em arquivos JSON (diferente de executar o projeto localmente, que funciona sem limitações). 
 
-![alt text](image-2.png)
+<img width="1439" height="658" alt="image" src="https://github.com/user-attachments/assets/7fa96712-c75d-4626-88d4-0fbd90f2de3d" />
 
 ### 4. Busca Instantânea & Filtros por Categoria
 A barra de pesquisa no topo filtra todo o catálogo em tempo real enquanto o usuário digita, ignorando maiúsculas e acentos (`normalize('NFD')`), enquanto o menu lateral permite alternar entre **Início**, **Minha Lista**, **Animes**, **Filmes** e **Séries**.
 
-![alt text](image-3.png)
+<img width="1440" height="640" alt="image" src="https://github.com/user-attachments/assets/e4fa63c7-d5eb-4026-a80a-fa49401257d0" />
 
 ---
 
