@@ -13,7 +13,7 @@
 ![MyMemory API](https://img.shields.io/badge/MyMemory%20API-4285F4?style=for-the-badge&logo=googletranslate&logoColor=white)
 ![YouTube Embed](https://img.shields.io/badge/YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white)
 
-> Uma plataforma de streaming full-stack desenvolvida com **Node.js** e **Express.js**, integrando múltiplas APIs externas para montagem de catálogo dinâmico, player de trailers em modal, tradução de sinopses sob demanda e persistência de favoritos em JSON.
+> Uma plataforma de streaming full-stack desenvolvida com **Node.js** e **Express.js**, integrando múltiplas APIs externas para montagem de catálogo dinâmico, player de trailers em modais, tradução de sinopses sob demanda e persistência de favoritos em JSON (`+ Minha lista`).
 
 ---
 
