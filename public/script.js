@@ -7,7 +7,18 @@ let termoBusca = '';
 let itemModalAtual = null;
 let itemDestaque = null;
 
+// Estado do Perfil (começa como Visitante)
+let perfilAtual = {
+    nick: 'Visitante',
+    avatarTipo: 'inicial',
+    avatarValor: '?'
+};
+let rascunhoPerfil = { ...perfilAtual };
+let avisoVisitanteDispensado = false;
+
 async function carregarCatalogo() {
+    await carregarPerfil();
+
     const [resCatalogo, resFavoritos] = await Promise.all([
         fetch('/api/filmes'),
         fetch('/api/favoritos')
@@ -20,7 +31,176 @@ async function carregarCatalogo() {
     atualizarTela();
     configurarMenuSidebar();
     configurarModal();
+    configurarModalPerfil();
     configurarBusca();
+}
+
+async function carregarPerfil() {
+    const salvoLocal = localStorage.getItem('nexsteam_perfil');
+    if (salvoLocal) {
+        try {
+            perfilAtual = JSON.parse(salvoLocal);
+            aplicarPerfilNaInterface();
+            return;
+        } catch {
+            // Se falhar o parse local, busca do servidor
+        }
+    }
+
+    try {
+        const res = await fetch('/api/perfil');
+        if (res.ok) {
+            perfilAtual = await res.json();
+        }
+    } catch {
+        // Mantém o perfil Visitante padrão
+    }
+
+    aplicarPerfilNaInterface();
+}
+
+function renderizarAvatarElemento(elemento, perfil) {
+    if (perfil.avatarTipo === 'emoji' && perfil.avatarValor) {
+        elemento.textContent = perfil.avatarValor;
+    } else {
+        const inicial = perfil.nick === 'Visitante'
+            ? '?'
+            : (perfil.nick.trim().charAt(0).toUpperCase() || '?');
+        elemento.textContent = inicial;
+    }
+}
+
+function aplicarPerfilNaInterface() {
+    const sidebarAvatar = document.getElementById('sidebar-avatar');
+    const sidebarNick = document.getElementById('sidebar-nick');
+    const sidebarStatus = document.getElementById('sidebar-status');
+    const avisoVisitante = document.getElementById('aviso-visitante');
+    const btnMenuLista = document.querySelector('.menu-item[data-filtro="minha-lista"]');
+
+    const ehVisitante = perfilAtual.nick.trim().toLowerCase() === 'visitante';
+
+    sidebarNick.textContent = perfilAtual.nick;
+    sidebarStatus.textContent = ehVisitante ? 'Clique para personalizar' : 'Editar perfil';
+    renderizarAvatarElemento(sidebarAvatar, perfilAtual);
+
+    if (ehVisitante && !avisoVisitanteDispensado) {
+        avisoVisitante.classList.remove('oculto');
+    } else {
+        avisoVisitante.classList.add('oculto');
+    }
+
+    const nomeLista = ehVisitante ? 'Minha Lista' : `Lista de ${perfilAtual.nick}`;
+    if (btnMenuLista) {
+        btnMenuLista.textContent = nomeLista;
+        if (filtroAtual === 'minha-lista') {
+            document.getElementById('titulo-pagina').textContent = nomeLista;
+        }
+    }
+}
+
+function atualizarPreviewModalPerfil() {
+    const previewAvatar = document.getElementById('preview-avatar');
+    renderizarAvatarElemento(previewAvatar, rascunhoPerfil);
+
+    document.querySelectorAll('.opcao-avatar').forEach(btn => {
+        const mesmoTipo = btn.dataset.tipo === rascunhoPerfil.avatarTipo;
+        const mesmoValor = btn.dataset.tipo === 'inicial' || btn.dataset.valor === rascunhoPerfil.avatarValor;
+        btn.classList.toggle('selecionado', mesmoTipo && mesmoValor);
+    });
+}
+
+function abrirModalPerfil() {
+    rascunhoPerfil = { ...perfilAtual };
+    const inputNick = document.getElementById('input-nick');
+    inputNick.value = rascunhoPerfil.nick === 'Visitante' ? '' : rascunhoPerfil.nick;
+
+    atualizarPreviewModalPerfil();
+    document.getElementById('modal-perfil').classList.remove('oculto');
+    inputNick.focus();
+}
+
+function fecharModalPerfil() {
+    document.getElementById('modal-perfil').classList.add('oculto');
+}
+
+async function salvarNovoPerfil(novoPerfil) {
+    perfilAtual = { ...novoPerfil };
+    localStorage.setItem('nexsteam_perfil', JSON.stringify(perfilAtual));
+
+    try {
+        await fetch('/api/perfil', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(perfilAtual)
+        });
+    } catch {
+        // Mesmo offline ou com serverless dormindo, já está salvo no localStorage
+    }
+
+    aplicarPerfilNaInterface();
+    atualizarTela();
+    fecharModalPerfil();
+}
+
+function configurarModalPerfil() {
+    const modalPerfil = document.getElementById('modal-perfil');
+    const btnAbrir = document.getElementById('btn-abrir-perfil');
+    const btnAviso = document.getElementById('btn-aviso-personalizar');
+    const btnFecharAviso = document.getElementById('btn-fechar-aviso');
+    const btnFechar = document.getElementById('fechar-modal-perfil');
+    const inputNick = document.getElementById('input-nick');
+    const btnSalvar = document.getElementById('btn-salvar-perfil');
+    const btnResetar = document.getElementById('btn-resetar-visitante');
+
+    btnAbrir.addEventListener('click', abrirModalPerfil);
+    btnAviso.addEventListener('click', abrirModalPerfil);
+
+    btnFecharAviso.addEventListener('click', () => {
+        avisoVisitanteDispensado = true;
+        document.getElementById('aviso-visitante').classList.add('oculto');
+    });
+
+    btnFechar.addEventListener('click', fecharModalPerfil);
+    modalPerfil.addEventListener('click', (evento) => {
+        if (evento.target === modalPerfil) fecharModalPerfil();
+    });
+
+    inputNick.addEventListener('input', () => {
+        rascunhoPerfil.nick = inputNick.value.trim() || 'Visitante';
+        if (rascunhoPerfil.avatarTipo === 'inicial') {
+            atualizarPreviewModalPerfil();
+        }
+    });
+
+    document.querySelectorAll('.opcao-avatar').forEach(botao => {
+        botao.addEventListener('click', () => {
+            rascunhoPerfil.avatarTipo = botao.dataset.tipo;
+            rascunhoPerfil.avatarValor = botao.dataset.valor;
+            atualizarPreviewModalPerfil();
+        });
+    });
+
+    btnSalvar.addEventListener('click', () => {
+        const nickFinal = inputNick.value.trim() || 'Visitante';
+        const perfilFinal = {
+            nick: nickFinal,
+            avatarTipo: rascunhoPerfil.avatarTipo,
+            avatarValor: rascunhoPerfil.avatarTipo === 'inicial'
+                ? (nickFinal === 'Visitante' ? '?' : nickFinal.charAt(0).toUpperCase())
+                : rascunhoPerfil.avatarValor
+        };
+        salvarNovoPerfil(perfilFinal);
+    });
+
+    btnResetar.addEventListener('click', () => {
+        avisoVisitanteDispensado = false;
+        localStorage.removeItem('nexsteam_perfil');
+        salvarNovoPerfil({
+            nick: 'Visitante',
+            avatarTipo: 'inicial',
+            avatarValor: '?'
+        });
+    });
 }
 
 function normalizarTexto(texto) {
@@ -78,6 +258,8 @@ function atualizarTela() {
     atualizarBannerHero();
 
     const buscaNormalizada = normalizarTexto(termoBusca.trim());
+    const ehVisitante = perfilAtual.nick.trim().toLowerCase() === 'visitante';
+    const tituloSecaoLista = ehVisitante ? 'Salvos na Minha Lista' : `Salvos na Lista de ${perfilAtual.nick}`;
 
     if (buscaNormalizada !== '') {
         const todosItens = todasAsSecoes.flatMap(s => s.itens);
@@ -93,7 +275,7 @@ function atualizarTela() {
     } else if (filtroAtual === 'todos') {
         renderizarSecoes(todasAsSecoes);
     } else if (filtroAtual === 'minha-lista') {
-        renderizarSecoes([{ secao: 'Salvos na Minha Lista', itens: minhaLista }]);
+        renderizarSecoes([{ secao: tituloSecaoLista, itens: minhaLista }]);
     } else {
         const filtradas = todasAsSecoes.filter(s => s.secao === filtroAtual);
         renderizarSecoes(filtradas);
@@ -284,8 +466,10 @@ function configurarModal() {
     });
 
     document.addEventListener('keydown', (evento) => {
-        if (evento.key === 'Escape' && !modal.classList.contains('oculto')) {
-            fecharModal();
+        if (evento.key === 'Escape') {
+            if (!modal.classList.contains('oculto')) fecharModal();
+            const modalPerfil = document.getElementById('modal-perfil');
+            if (!modalPerfil.classList.contains('oculto')) fecharModalPerfil();
         }
     });
 

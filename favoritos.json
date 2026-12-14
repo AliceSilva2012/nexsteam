@@ -35,25 +35,11 @@
     "imagem": "https://upload.wikimedia.org/wikipedia/en/2/29/Despicable_Me_2_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
   },
   {
-    "id": 37497391,
-    "titulo": "Viúva Negra",
-    "imagem": "https://upload.wikimedia.org/wikipedia/en/e/e9/Black_Widow_%282021_film%29_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "sinopse": "Black Widow is a 2021 American superhero film based on Marvel Comics featuring the character of the same name. Produced by Marvel Studios and distributed by Walt Disney Studios Motion Pictures, it is the 24th film in the Marvel Cinematic Universe (MCU). The film was directed by Cate Shortland from a screenplay by Eric Pearson and stars Scarlett Johansson as Natasha Romanoff / Black Widow alongside Florence Pugh, David Harbour, O-T Fagbenle, Olga Kurylenko, William Hurt, Ray Winstone, and Rachel Weisz. Mostly set during the events of Captain America: Civil War (2016), the film sees Romanoff on the run and forced to confront her past as a Russian spy before she became an Avenger.",
-    "trailerId": "Fp9pNPdNwjI"
-  },
-  {
     "id": 36439749,
     "titulo": "Capitão América 2: O Soldado Invernal",
     "imagem": "https://upload.wikimedia.org/wikipedia/en/9/9e/Captain_America_The_Winter_Soldier_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
     "sinopse": "Captain America: The Winter Soldier is a 2014 American superhero film based on the Marvel Comics character Captain America, produced by Marvel Studios and distributed by Walt Disney Studios Motion Pictures. It is the sequel to Captain America: The First Avenger (2011) and the ninth film in the Marvel Cinematic Universe (MCU). The film was directed by Anthony and Joe Russo from a screenplay by Christopher Markus and Stephen McFeely. It stars Chris Evans as Steve Rogers / Captain America alongside Scarlett Johansson, Sebastian Stan, Anthony Mackie, Cobie Smulders, Frank Grillo, Emily VanCamp, Hayley Atwell, Toby Jones, Jenny Agutter, Robert Redford, and Samuel L. Jackson. In the film, Rogers, Natasha Romanoff (Johansson), and Sam Wilson (Mackie) uncover a conspiracy within the spy agency S.H.I.E.L.D. while facing the Winter Soldier (Stan), a mysterious assassin.",
     "trailerId": "7SlILk2WMTI"
-  },
-  {
-    "id": 6459,
-    "titulo": "Totally Spies!",
-    "imagem": "https://static.tvmaze.com/uploads/images/medium_portrait/638/1596958.jpg",
-    "sinopse": "Totally Spies! is a French and Canadian animated series created by Vincent Chalvon-Demersay and David Michel. The show was made to resemble anime and was originally based on the concept of a girl band. It focuses on three teenage girls in Beverly Hills, California, United States, who work as undercover super agents.",
-    "trailerId": ""
   },
   {
     "id": 951,
@@ -103,5 +89,40 @@
     "imagem": "https://static.tvmaze.com/uploads/images/medium_portrait/646/1615872.jpg",
     "sinopse": "The Chosen is the first-ever-multi-season TV show about the life of Jesus. Created outside of the Hollywood system, The Chosen allows us to see Him through the eyes of those who knew him. No matter where you are at in your journey with Jesus Christ, this TV show is for you.",
     "trailerId": "K1-FoFj8Jbo"
+  },
+  {
+    "id": 702117,
+    "titulo": "Homem-Aranha 3",
+    "imagem": "https://upload.wikimedia.org/wikipedia/en/7/7a/Spider-Man_3%2C_International_Poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "sinopse": "Spider-Man 3 is a 2007 American superhero film directed by Sam Raimi, who co-wrote it with his brother Ivan and Alvin Sargent. Based on the Marvel Comics character Spider-Man, it is the final film in Raimi's Spider-Man trilogy and the sequel to Spider-Man 2 (2004). Tobey Maguire stars as Peter Parker / Spider-Man, alongside Kirsten Dunst, James Franco, Thomas Haden Church, Topher Grace, Bryce Dallas Howard, James Cromwell, Rosemary Harris, and J. K. Simmons. Set a year after the events of Spider-Man 2, the film follows Peter as he prepares for his future with his girlfriend Mary Jane Watson, while facing the Sandman, Venom, and his vengeful friend Harry Osborn.",
+    "trailerId": "e5wUilOeOmg"
+  },
+  {
+    "id": 35625166,
+    "titulo": "O Espetacular Homem-Aranha 2",
+    "imagem": "https://upload.wikimedia.org/wikipedia/en/2/24/The_Amazing_Spider-Man_2_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "sinopse": "The Amazing Spider-Man 2 is a 2014 American superhero film based on the Marvel Comics character Spider-Man. The sequel to The Amazing Spider-Man (2012), it was directed by Marc Webb and written by Alex Kurtzman, Roberto Orci, and Jeff Pinkner from a story by Kurtzman, Orci, Pinkner and James Vanderbilt. Andrew Garfield stars as Peter Parker / Spider-Man, alongside Emma Stone, Jamie Foxx, Dane DeHaan, Campbell Scott, Embeth Davidtz, Colm Feore, Paul Giamatti and Sally Field. In the film, Peter tries to protect his girlfriend, Gwen Stacy, as he investigates his parents' death while also encountering the supervillain Electro and his childhood friend Harry Osborn.",
+    "trailerId": "nbp3Ra3Yp74"
+  },
+  {
+    "id": 48446796,
+    "titulo": "Hotel Transilvânia 3: Férias Monstruosas",
+    "imagem": "https://upload.wikimedia.org/wikipedia/en/9/9e/Hotel_Transylvania_3_%282018%29_Poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "sinopse": "Hotel Transylvania 3: Summer Vacation is a 2018 American animated horror-comedy film directed by Genndy Tartakovsky and written by Tartakovsky and Michael McCullers. Produced by Sony Pictures Animation, it is the third film in the Hotel Transylvania franchise. Adam Sandler, Andy Samberg, Selena Gomez, Kevin James, David Spade, Steve Buscemi, Keegan-Michael Key, Molly Shannon, Fran Drescher, and Mel Brooks reprise their roles from previous installments, with Kathryn Hahn and Jim Gaffigan joining the cast. In the film, Dracula finds love with a ship captain named Ericka while on a vacation on a luxury cruise liner with his family and friends, but it is revealed that she is actually the great-granddaughter of his arch-nemesis, Abraham Van Helsing.",
+    "trailerId": "Ku52zNnft8k"
+  },
+  {
+    "id": 38645474,
+    "titulo": "Minions",
+    "imagem": "https://upload.wikimedia.org/wikipedia/en/1/19/Minions_%282015_film%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "sinopse": "Minions is a 2015 American animated comedy film directed by Pierre Coffin and Kyle Balda and written by Brian Lynch. Produced by Universal Pictures and Illumination Entertainment, it is a spin-off and prequel to Despicable Me (2010), the first installment in the Minions film series, and the third overall installment in the Despicable Me franchise. The film features the voices of Coffin, Sandra Bullock, Jon Hamm, Michael Keaton, Allison Janney, Steve Coogan, Jennifer Saunders, and Geoffrey Rush as the narrator. In the film, the Minions search for their replaceable evil boss after, one-by-one, accidentally killing all their past leaders throughout history.",
+    "trailerId": "eisKxhjBnZ0"
+  },
+  {
+    "id": 6459,
+    "titulo": "Totally Spies!",
+    "imagem": "https://static.tvmaze.com/uploads/images/medium_portrait/638/1596958.jpg",
+    "sinopse": "Totally Spies! is a French and Canadian animated series created by Vincent Chalvon-Demersay and David Michel. The show was made to resemble anime and was originally based on the concept of a girl band. It focuses on three teenage girls in Beverly Hills, California, United States, who work as undercover super agents.",
+    "trailerId": ""
   }
 ]

@@ -14,13 +14,13 @@
         <h1>NexSteam</h1>
       </div>
 
-      <div class="perfil-usuario">
-        <div class="avatar">A</div>
+      <button id="btn-abrir-perfil" class="perfil-usuario" title="Clique para personalizar seu perfil">
+        <div id="sidebar-avatar" class="avatar">?</div>
         <div class="perfil-info">
-          <strong>Alice</strong>
-          <span>Perfil Pessoal</span>
+          <strong id="sidebar-nick">Visitante</strong>
+          <span id="sidebar-status">Clique para personalizar</span>
         </div>
-      </div>
+      </button>
 
       <nav class="menu-nav">
         <button class="menu-item ativo" data-filtro="todos">Início</button>
@@ -32,7 +32,17 @@
     </aside>
 
     <main class="conteudo-principal">
-            <header class="topo-catalogo">
+      <div id="aviso-visitante" class="aviso-visitante">
+        <div class="aviso-visitante-texto">
+          <span>👋 Você está navegando como <strong>Visitante</strong>. Que tal escolher um nick e um avatar? (Sem e-mail ou senha!)</span>
+        </div>
+        <div class="aviso-visitante-acoes">
+          <button id="btn-aviso-personalizar" class="btn-aviso-acao">Personalizar Perfil</button>
+          <button id="btn-fechar-aviso" class="btn-fechar-aviso" title="Fechar aviso">&times;</button>
+        </div>
+      </div>
+
+      <header class="topo-catalogo">
         <div>
           <h2 id="titulo-pagina">Início</h2>
           <p>A plataforma de streaming de séries, filmes, desenhos, animações, animes e tudo que você ama em um só lugar!</p>
@@ -47,6 +57,7 @@
           <button id="btn-limpar-busca" class="btn-limpar-busca oculto" title="Limpar busca">&times;</button>
         </div>
       </header>
+
       <section id="banner-hero" class="hero-banner oculto">
         <div class="hero-conteudo">
           <span class="hero-tag">EM DESTAQUE</span>
@@ -67,6 +78,7 @@
     </main>
   </div>
 
+  <!-- Modal de Detalhes e Trailer -->
   <div id="modal-detalhes" class="modal-fundo oculto">
     <div class="modal-caixa">
       <button id="fechar-modal" class="btn-fechar-modal">&times;</button>
@@ -79,6 +91,48 @@
         <div class="modal-acoes">
           <button id="modal-btn-lista" class="btn-lista">+ Minha Lista</button>
           <button id="modal-btn-traduzir" class="btn-traduzir">Traduzir Sinopse</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de Personalização de Perfil -->
+  <div id="modal-perfil" class="modal-fundo oculto">
+    <div class="modal-caixa modal-perfil-caixa">
+      <button id="fechar-modal-perfil" class="btn-fechar-modal">&times;</button>
+      <div class="modal-corpo">
+        <h2>Personalizar Perfil</h2>
+        <p class="perfil-subtitulo">Escolha seu nick e um avatar para deixar o NexSteam com a sua cara.</p>
+
+        <div class="perfil-preview-area">
+          <div id="preview-avatar" class="avatar avatar-grande">?</div>
+          <div class="perfil-campo-nick">
+            <label for="input-nick">Seu Nick</label>
+            <input type="text" id="input-nick" maxlength="20" placeholder="Ex: Alice, DevMaster...">
+          </div>
+        </div>
+
+        <div class="perfil-secao-opcoes">
+          <label>Escolha o seu avatar:</label>
+          <div class="grade-avatares">
+            <button type="button" class="opcao-avatar" data-tipo="inicial" data-valor="INICIAL" title="Usar inicial do nick">Aa</button>
+            <button type="button" class="opcao-avatar" data-tipo="emoji" data-valor="🕷️" title="Homem-Aranha">🕷️</button>
+            <button type="button" class="opcao-avatar" data-tipo="emoji" data-valor="🤖" title="Robô">🤖</button>
+            <button type="button" class="opcao-avatar" data-tipo="emoji" data-valor="🐉" title="Dragão">🐉</button>
+            <button type="button" class="opcao-avatar" data-tipo="emoji" data-valor="🧙‍♀️" title="Maga">🧙‍♀️</button>
+            <button type="button" class="opcao-avatar" data-tipo="emoji" data-valor="⚡" title="Raio">⚡</button>
+            <button type="button" class="opcao-avatar" data-tipo="emoji" data-valor="🍿" title="Pipoca">🍿</button>
+            <button type="button" class="opcao-avatar" data-tipo="emoji" data-valor="🎮" title="Gamer">🎮</button>
+            <button type="button" class="opcao-avatar" data-tipo="emoji" data-valor="🦸‍♂️" title="Herói">🦸‍♂️</button>
+            <button type="button" class="opcao-avatar" data-tipo="emoji" data-valor="🌙" title="Cavaleiro da Lua">🌙</button>
+            <button type="button" class="opcao-avatar" data-tipo="emoji" data-valor="🧁" title="Bake Off">🧁</button>
+            <button type="button" class="opcao-avatar" data-tipo="emoji" data-valor="🦊" title="Raposa">🦊</button>
+          </div>
+        </div>
+
+        <div class="modal-acoes perfil-botoes-finais">
+          <button type="button" id="btn-salvar-perfil" class="btn-hero-primario">Salvar Perfil</button>
+          <button type="button" id="btn-resetar-visitante" class="btn-traduzir">Voltar para Visitante</button>
         </div>
       </div>
     </div>

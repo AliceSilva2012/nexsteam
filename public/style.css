@@ -42,12 +42,25 @@ body {
     gap: 12px;
     padding: 12px;
     background-color: #1a1a1a;
+    border: 1px solid #2a2a2a;
     border-radius: 8px;
+    color: #ffffff;
+    text-align: left;
+    cursor: pointer;
+    width: 100%;
+    transition: background-color 0.2s, border-color 0.2s, transform 0.15s;
+}
+
+.perfil-usuario:hover {
+    background-color: #242424;
+    border-color: #e50914;
+    transform: translateY(-1px);
 }
 
 .avatar {
     width: 40px;
     height: 40px;
+    min-width: 40px;
     background-color: #e50914;
     border-radius: 50%;
     display: flex;
@@ -55,15 +68,20 @@ body {
     justify-content: center;
     font-weight: bold;
     font-size: 1.1rem;
+    overflow: hidden;
 }
 
 .perfil-info {
     display: flex;
     flex-direction: column;
+    overflow: hidden;
 }
 
 .perfil-info strong {
     font-size: 0.95rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .perfil-info span {
@@ -106,6 +124,62 @@ body {
     flex: 1;
     padding: 30px;
     width: calc(100% - 230px);
+}
+
+/* Banner de aviso do modo Visitante */
+.aviso-visitante {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    background: linear-gradient(90deg, rgba(229, 9, 20, 0.16), rgba(30, 30, 30, 0.95));
+    border: 1px solid rgba(229, 9, 20, 0.45);
+    border-radius: 10px;
+    padding: 12px 18px;
+    margin-bottom: 24px;
+    font-size: 0.9rem;
+    color: #f1f1f1;
+}
+
+.aviso-visitante.oculto {
+    display: none;
+}
+
+.aviso-visitante-acoes {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.btn-aviso-acao {
+    background-color: #e50914;
+    color: #ffffff;
+    border: none;
+    padding: 7px 14px;
+    border-radius: 6px;
+    font-size: 0.82rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-aviso-acao:hover {
+    background-color: #f6121d;
+}
+
+.btn-fechar-aviso {
+    background: transparent;
+    border: none;
+    color: #a3a3a3;
+    font-size: 1.3rem;
+    cursor: pointer;
+    padding: 0 4px;
+    line-height: 1;
+}
+
+.btn-fechar-aviso:hover {
+    color: #ffffff;
 }
 
 header {
@@ -331,6 +405,105 @@ header p {
     cursor: wait;
 }
 
+/* Modal de Personalização de Perfil */
+.modal-perfil-caixa {
+    max-width: 480px;
+}
+
+.perfil-subtitulo {
+    color: #a3a3a3;
+    font-size: 0.9rem;
+    margin-top: -6px;
+}
+
+.perfil-preview-area {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    background-color: #121212;
+    border: 1px solid #2b2b2b;
+    padding: 16px;
+    border-radius: 10px;
+}
+
+.avatar-grande {
+    width: 68px;
+    height: 68px;
+    min-width: 68px;
+    font-size: 1.9rem;
+    border: 2px solid #e50914;
+}
+
+.perfil-campo-nick {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+}
+
+.perfil-campo-nick label,
+.perfil-secao-opcoes > label {
+    font-size: 0.85rem;
+    color: #cccccc;
+    font-weight: bold;
+}
+
+.perfil-campo-nick input {
+    width: 100%;
+    padding: 10px 12px;
+    background-color: #1f1f1f;
+    border: 1px solid #383838;
+    border-radius: 6px;
+    color: #ffffff;
+    font-size: 0.95rem;
+    outline: none;
+}
+
+.perfil-campo-nick input:focus {
+    border-color: #e50914;
+}
+
+.perfil-secao-opcoes {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.grade-avatares {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 10px;
+}
+
+.opcao-avatar {
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    border: 2px solid #333333;
+    background-color: #242424;
+    color: #ffffff;
+    font-size: 1.25rem;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.15s, border-color 0.15s;
+}
+
+.opcao-avatar:hover {
+    transform: scale(1.08);
+    border-color: #888888;
+}
+
+.opcao-avatar.selecionado {
+    border-color: #e50914;
+    background-color: rgba(229, 9, 20, 0.25);
+}
+
+.oculto {
+    display: none !important;
+}
+
 .hero-banner {
     display: flex;
     align-items: center;
@@ -525,6 +698,7 @@ header p {
     }
 
     .perfil-usuario {
+        width: auto;
         padding: 6px 12px;
     }
 
@@ -547,6 +721,11 @@ header p {
         margin-left: 0;
         width: 100%;
         padding: 20px;
+    }
+
+    .aviso-visitante {
+        flex-direction: column;
+        align-items: flex-start;
     }
 
     .hero-banner {
@@ -621,5 +800,9 @@ header p {
     .modal-acoes button {
         max-width: none;
         width: 100%;
+    }
+
+    .grade-avatares {
+        grid-template-columns: repeat(4, 1fr);
     }
 }

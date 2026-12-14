@@ -7,7 +7,7 @@ const app = express(); //cria o servidor
 
 const pastaPublic = path.join(__dirname, 'public');
 app.use(express.static(pastaPublic)); //entrega automaticamente os arquivos da pasta public
-app.use(express.json()); //permite que o servidor receba dados em JSON do front-end
+app.use(express.json({ limit: '5mb' })); //permite que o servidor receba dados em JSON do front-end (com limite maior para foto de perfil)
 
 app.get('/', (req, res) => {
     res.sendFile(path.join(pastaPublic, 'index.html'));
@@ -16,6 +16,16 @@ app.get('/', (req, res) => {
 const ARQUIVO_FAVORITOS = process.env.VERCEL
     ? path.join('/tmp', 'favoritos.json')
     : path.join(__dirname, 'favoritos.json');
+
+const ARQUIVO_PERFIL = process.env.VERCEL
+    ? path.join('/tmp', 'perfil.json')
+    : path.join(__dirname, 'perfil.json');
+
+const PERFIL_PADRAO = {
+    nick: 'Visitante',
+    avatarTipo: 'inicial',
+    avatarValor: '?'
+};
 
 // Funções auxiliares do "banco de dados" em JSON (não é nada relacionado a SQL, é um arquivo JSON local)
 function lerFavoritos() {
@@ -35,6 +45,26 @@ function salvarFavoritos(lista) {
         fs.writeFileSync(ARQUIVO_FAVORITOS, JSON.stringify(lista, null, 2), 'utf-8');
     } catch (erro) {
         console.warn('Aviso ao salvar favoritos:', erro.message);
+    }
+}
+
+function lerPerfil() {
+    try {
+        if (!fs.existsSync(ARQUIVO_PERFIL)) {
+            fs.writeFileSync(ARQUIVO_PERFIL, JSON.stringify(PERFIL_PADRAO, null, 2), 'utf-8');
+        }
+        const conteudo = fs.readFileSync(ARQUIVO_PERFIL, 'utf-8');
+        return JSON.parse(conteudo);
+    } catch {
+        return PERFIL_PADRAO;
+    }
+}
+
+function salvarPerfil(perfil) {
+    try {
+        fs.writeFileSync(ARQUIVO_PERFIL, JSON.stringify(perfil, null, 2), 'utf-8');
+    } catch (erro) {
+        console.warn('Aviso ao salvar perfil:', erro.message);
     }
 }
 
@@ -138,7 +168,11 @@ const titulosExibicao = {
     'Monsters, Inc.': 'Monstros S.A.',
     'Cruella (film)': 'Cruella',
     'Iron Man 2': 'Homem de Ferro 2',
-    'The Avengers (2012 film)': 'Os Vingadores'
+    'The Avengers (2012 film)': 'Os Vingadores',
+    'Moon Knight': 'Cavaleiro da Lua',
+    'Bake Off Brasil: Mão na Massa': 'Bake Off Brasil: Mão na Massa',
+    'Sam & Cat': 'Sam & Cat',
+    'Everybody Hates Chris': 'Todo Mundo Odeia o Chris'
 };
 
 // IDs dos trailers oficiais no YouTube para abrir no Modal
@@ -202,6 +236,10 @@ const trailersYoutube = {
     'The Chosen': 'K1-FoFj8Jbo',
     'Hawkeye': '5VYb3B1ETlk',
     'Ms. Marvel': 'm9EX0f6V11Y',
+    'Moon Knight': 'x7Krla_UxRg',
+    'Bake Off Brasil: Mão na Massa': 'r0y7b9h_q2M',
+    'Sam & Cat': 'wJ64jF9Z08c',
+    'Everybody Hates Chris': '8A3p0xZ7M_M',
     'SpongeBob SquarePants': 'a2cowVH03Xo',
     'Irmão do Jorel': '27fE74i9Q-o',
     'Ben 10': 'E-3165p4a3g'
@@ -257,7 +295,16 @@ const minhasSecoes = {
         'Monsters, Inc.',
         'Cruella (film)'
     ],
-    'Séries': ['The Chosen', 'Hawkeye', 'Ms. Marvel', 'Sugar Rush'],
+    'Séries': [
+        'The Chosen',
+        'Hawkeye',
+        'Ms. Marvel',
+        'Sugar Rush',
+        'Moon Knight',
+        'Bake Off Brasil: Mão na Massa',
+        'Sam & Cat',
+        'Everybody Hates Chris'
+    ],
     'Animes': [
         'Dragon Ball',
         'Dragon Ball Z',
@@ -289,7 +336,8 @@ const minhasSecoes = {
         'Avengers: Infinity War',
         'Guardians of the Galaxy (film)',
         'The Incredibles',
-        'Incredibles 2'
+        'Incredibles 2',
+        'Moon Knight'
     ],
     'Desenhos & Animações': [
         'The Powerpuff Girls',
@@ -397,6 +445,25 @@ app.delete('/api/favoritos/:id', (req, res) => {
     const favoritos = lerFavoritos().filter(item => item.id !== idParaRemover);
     salvarFavoritos(favoritos);
     res.json(favoritos);
+});
+
+// Rotas do Perfil do Usuário (Visitante ou Personalizado)
+app.get('/api/perfil', (req, res) => {
+    res.json(lerPerfil());
+});
+
+app.post('/api/perfil', (req, res) => {
+    const { nick, avatarTipo, avatarValor } = req.body;
+    const nickLimpo = (nick || '').trim().slice(0, 20) || 'Visitante';
+
+    const novoPerfil = {
+        nick: nickLimpo,
+        avatarTipo: avatarTipo || 'inicial',
+        avatarValor: avatarValor || (nickLimpo === 'Visitante' ? '?' : nickLimpo.charAt(0).toUpperCase())
+    };
+
+    salvarPerfil(novoPerfil);
+    res.json(novoPerfil);
 });
 
 app.post('/api/traduzir', async (req, res) => { //tradutor de inglês pra português, usando a API MyMemory (pra traduzir as sinopses que a API do TVMaze retorna em inglês)
