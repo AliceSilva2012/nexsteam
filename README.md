@@ -163,7 +163,7 @@ Caso queira clonar o projeto e rodar o código diretamente na sua máquina, siga
 
 5. **Acesse no navegador:**
    O link HTTP abaixo serve apenas de exemplo, o link real será dado no terminal do seu editor de código:
-   ```bash
+   ```text
    http://localhost:3000
    ```
 
