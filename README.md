@@ -12,6 +12,7 @@
 ![TVMaze API](https://img.shields.io/badge/TVMaze%20API-3C948B?style=for-the-badge&logo=tvtime&logoColor=white)
 ![MyMemory API](https://img.shields.io/badge/MyMemory%20API-4285F4?style=for-the-badge&logo=googletranslate&logoColor=white)
 ![YouTube Embed](https://img.shields.io/badge/YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white)
+![Google Gemini](https://img.shields.io/badge/Google%20Gemini%20Pro-8E75B2?style=for-the-badge&logo=googlegemini&logoColor=white)
 
 > Uma plataforma de streaming full-stack desenvolvida com **Node.js** e **Express.js**, integrando múltiplas APIs externas para montagem de catálogo dinâmico, player de trailers em modais, tradução de sinopses sob demanda e persistência de favoritos em JSON (`+ Minha lista`).
 
@@ -164,6 +165,12 @@ Caso queira clonar o projeto e rodar o código diretamente na sua máquina, siga
    ```bash
    http://localhost:3000
    ```
+
+---
+
+## 🤝 Desenvolvimento & Mentoria com IA
+
+Este projeto foi desenvolvido com o auxílio do **Google Gemini Pro**, atuando como tutor técnico e *pair programmer* durante a construção da arquitetura full-stack, integração das APIs REST, depuração de código e configuração de deploy serverless na Vercel.
 
 ---
 
