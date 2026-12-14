@@ -21,7 +21,7 @@
 
 O projeto **NexSteam** (`nexsteam`) foi desenvolvido para praticar arquitetura full-stack, consumo assíncrono de APIs REST e manipulação de arquivos no back-end sem depender de bancos de dados externos.
 
-A aplicação reúne filmes, séries e animes em uma interface inspirada em serviços de streaming modernos, combinando dados obtidos em tempo real da **Wikipedia REST API** e da **TVMaze API** com cache em memória no servidor, além de um sistema completo de **Minha Lista** salvo diretamente em disco (`favoritos.json`) por meio do módulo nativo `fs` do Node.js.
+A aplicação reúne filmes, séries, desenhos, animes e animações em uma só interface inspirada em serviços de streaming modernos, combinando dados obtidos em tempo real da **Wikipedia REST API** e da **TVMaze API** com cache em memória no servidor, além de um sistema completo de **Minha Lista** salvo diretamente em disco (`favoritos.json`) por meio do módulo nativo `fs` do Node.js.
 
 ---
 
