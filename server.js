@@ -112,7 +112,10 @@ const titulosExibicao = {
     'Hotel Transylvania 3: Summer Vacation': 'Hotel Transilvânia 3: Férias Monstruosas',
     'Hotel Transylvania: Transformania': 'Hotel Transilvânia: Transformonstrão',
     'Sugar Rush': 'Esquadrão de Confeiteiros',
-    'The Powerpuff Girls': 'As Meninas Superpoderosas'
+    'The Powerpuff Girls': 'As Meninas Superpoderosas',
+    'Dragon Ball': 'Dragon Ball (Clássico)',
+    'Dragon Ball Z': 'Dragon Ball Z',
+    'Dr. Stone': 'Dr. STONE'
 };
 
 // IDs dos trailers oficiais no YouTube para abrir no Modal
@@ -122,6 +125,9 @@ const trailersYoutube = {
     'Frieren: Beyond Journey\'s End': 'Iwr1aLEDpe4',
     'Spy x Family': 'ofXigq9aIpo',
     'My Hero Academia': 'EPVkcwyLQQ8',
+    'Dragon Ball': 'y_09375-42g',
+    'Dragon Ball Z': 'sxufB6DxXk0',
+    'Dr. Stone': 'KnEMDD2-5sU',
     'Sing (2016 American film)': '9qPgK_u4vX8',
     'The Fantastic Four: First Steps': 'pAsmrKyMqaA',
     'The Secret Life of Pets': 'i-80SGWfEjM',
@@ -203,7 +209,16 @@ const minhasSecoes = {
         'Minions (film)'
     ],
     'Séries': ['The Chosen', 'Hawkeye', 'Ms. Marvel', 'Sugar Rush'],
-    'Animes': ['Haikyu!!', 'Pokémon', 'Frieren: Beyond Journey\'s End', 'Spy x Family', 'My Hero Academia'],
+    'Animes': [
+        'Dragon Ball',
+        'Dragon Ball Z',
+        'Dr. Stone',
+        'Haikyu!!',
+        'Pokémon',
+        'Frieren: Beyond Journey\'s End',
+        'Spy x Family',
+        'My Hero Academia'
+    ],
     'Ação & Heróis': [
         'Spider-Man: Homecoming',
         'Spider-Man: No Way Home',
