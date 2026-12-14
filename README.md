@@ -92,6 +92,9 @@ Ao clicar na capa de qualquer card, um modal interativo exibe o player oficial d
 ### 3. Persistência da `+ Minha Lista` (CRUD em JSON)
 O usuário pode adicionar ou remover títulos diretamente pelos cards, pelo Banner Hero ou por dentro do Modal. Cada alteração dispara `POST /api/favoritos` ou `DELETE /api/favoritos/:id`, sincronizando o estado visual (`+ Minha Lista` ↔ `✓ Na Lista`) e gravando os dados no arquivo local `favoritos.json` via módulo `fs`.
 
+> [!IMPORTANT]
+> **Modo demonstração (Vercel):** Os itens adicionados à lista são temporários, pois a hospedagem serverless não permite gravação permanente em arquivos JSON
+
 ![alt text](image-2.png)
 
 ### 4. Busca Instantânea & Filtros por Categoria
