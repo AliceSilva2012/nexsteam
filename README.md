@@ -15,7 +15,7 @@
 ![Google Gemini](https://img.shields.io/badge/Google%20Gemini%20Pro-8E75B2?style=for-the-badge&logo=googlegemini&logoColor=white)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
 
-> Uma plataforma de streaming full-stack desenvolvida com **Node.js** e **Express.js**, integrando múltiplas APIs externas para montagem de catálogo dinâmico, player de trailers em modais, tradução de sinopses sob demanda e persistência de favoritos em JSON (`+ Minha lista`).
+> Uma plataforma de streaming full-stack desenvolvida com **Node.js** e **Express.js**, integrando múltiplas APIs externas para montagem de catálogo dinâmico, player de trailers em modais, tradução de sinopses sob demanda, perfil personalizável em modo convidado e persistência de favoritos em JSON (`+ Minha lista`).
 
 ---
 
@@ -23,7 +23,7 @@
 
 O projeto **NexSteam** (`nexsteam`) foi desenvolvido para praticar arquitetura full-stack, consumo assíncrono de APIs REST e manipulação de arquivos no back-end sem depender de bancos de dados externos.
 
-A aplicação reúne filmes, séries, desenhos, animes e animações em uma só interface inspirada em serviços de streaming modernos, combinando dados obtidos em tempo real da **Wikipedia REST API** e da **TVMaze API** com cache em memória no servidor, além de um sistema completo de **Minha Lista** salvo diretamente em disco (`favoritos.json`) por meio do módulo nativo `fs` do Node.js.
+A aplicação reúne filmes, séries, desenhos, animes e animações em uma só interface inspirada em serviços de streaming modernos, combinando dados obtidos em tempo real da **Wikipedia REST API** e da **TVMaze API** com cache em memória no servidor, perfil local personalizável sem necessidade de cadastro, além de um sistema completo de **Minha Lista** salvo diretamente em disco (`favoritos.json`) por meio do módulo nativo `fs` do Node.js.
 
 ---
 
@@ -35,6 +35,8 @@ A aplicação reúne filmes, séries, desenhos, animes e animações em uma só 
 - **Tradução de Sinopse Sob Demanda:** Rota dedicada (`POST /api/traduzir`) integrada à **MyMemory Translation API** para traduzir sinopses para português sob demanda e alternar com o texto original em inglês.
 - **Persistência da Minha Lista (CRUD em JSON):** Leitura, adição e remoção de favoritos (`GET`, `POST` e `DELETE /api/favoritos`) gravados localmente em `favoritos.json` via `fs`.
 - **Busca em Tempo Real e Filtros:** Pesquisa instantânea ignorando maiúsculas, minúsculas e acentos (`normalize('NFD')`), integrada à navegação lateral por categorias.
+- **Perfil Personalizável sem Login (Modo Convidado):** A aplicação abre diretamente em modo convidado para acesso imediato ao catálogo e à `+ Minha Lista` sem exigir cadastro, e-mail ou senha, exibindo um aviso discreto para personalizar o perfil.
+- **Avatar por Emoji & Nickname Local:** Modal de edição de perfil permitindo escolher um nickname personalizado e selecionar entre avatares pré-definidos em **emoji** (evitando envio de imagens externas ou inadequadas), com estado salvo localmente no navegador (`localStorage`).
 
 ---
 
@@ -42,7 +44,7 @@ A aplicação reúne filmes, séries, desenhos, animes e animações em uma só 
 
 O projeto utiliza uma arquitetura dividida em duas camadas principais:
 
-- **Front-end (`public/`):** responsável pela renderização dinâmica dos cards, banner hero, modal de detalhes, busca em tempo real e comunicação assíncrona com o back-end via Fetch API.
+- **Front-end (`public/`):** responsável pela renderização dinâmica dos cards, banner hero, modal de detalhes, busca em tempo real, gerenciamento do perfil convidado (`localStorage`) e comunicação assíncrona com o back-end via Fetch API.
 - **Back-end (`server.js`):** responsável por servir os arquivos estáticos, orquestrar as chamadas às APIs externas, gerenciar o cache do catálogo, traduzir sinopses e persistir os favoritos em `favoritos.json`.
 
 ---
@@ -66,6 +68,7 @@ O servidor Express expõe rotas dedicadas para abastecer o catálogo, gerenciar 
 ```mermaid
 flowchart LR
     A[🎬 Usuário / Navegador] -->|Fetch API| B[💻 Front-End]
+    B <-->|Perfil & Avatar Emoji| I[(🗂️ localStorage)]
     B -->|GET /api/filmes| C[⚙️ Servidor Express]
     C -->|Hit| D[(⚡ Cache em Memória)]
     C -->|Miss / Filmes| E[🌐 Wikipedia REST API]
@@ -104,6 +107,11 @@ A barra de pesquisa no topo filtra todo o catálogo em tempo real enquanto o usu
 
 <img width="1440" height="640" alt="image" src="https://github.com/user-attachments/assets/e4fa63c7-d5eb-4026-a80a-fa49401257d0" />
 
+### 5. Perfil Personalizável & Modo Convidado (Avatares em Emoji)
+Para manter a experiência leve e segura sem necessidade de criar conta ou senha, o **NexSteam** inicia automaticamente como **Convidado** com um aviso interativo no topo. Ao clicar no perfil, o usuário pode definir seu **nickname** e escolher um **avatar em emoji**, mantendo o acesso completo à **Minha Lista** mesmo sem configurar um perfil.
+
+*(Arraste aqui o print do aviso de modo convidado / modal de escolha de nickname e avatar em emoji)*
+
 ---
 
 ## 🛠️ Tecnologias Utilizadas
@@ -114,6 +122,7 @@ A barra de pesquisa no topo filtra todo o catálogo em tempo real enquanto o usu
   - Estruturas `Set` e `Map` para deduplicação e indexação rápida do catálogo.
   - Normalização de strings com Regex (`normalize('NFD')`) para busca sem acentos.
   - Manipulação dinâmica do DOM e controle de estado da interface.
+  - Persistência de preferências de perfil no cliente via **Web Storage API** (`localStorage`).
 - **HTML5 & CSS3:** Layout responsivo com Flexbox, degradês lineares (`linear-gradient`), animações (`@keyframes`) e tema escuro.
 - **APIs Externas:** Wikipedia REST API, TVMaze API e MyMemory Translation API.
 - **Git & GitHub:** Versionamento de código e organização do repositório.
@@ -184,10 +193,12 @@ nexsteam/
 │   ├── style.css
 │   └── script.js
 ├── favoritos.json
+├── LICENSE
 ├── package.json
 ├── package-lock.json
-├── server.js
 ├── README.md
+├── server.js
+├── vercel.json
 └── .gitignore
 ```
 
