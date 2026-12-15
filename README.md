@@ -1,6 +1,6 @@
 # NexSteam 🎬🍿
 
-<img width="1440" height="900" alt="image" src="https://github.com/user-attachments/assets/fe2604a9-4baf-472a-a088-724bb60e97e7" />
+<img width="1440" height="900" alt="image" src="https://github.com/user-attachments/assets/64ae8129-3c39-4dc9-9134-3fef971275ce" />
 
 ![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
 ![Express.js](https://img.shields.io/badge/Express.js-000000?style=for-the-badge&logo=express&logoColor=white)
@@ -100,17 +100,17 @@ O usuário pode adicionar ou remover títulos diretamente pelos cards, pelo Bann
 > [!IMPORTANT]
 > **Modo demonstração (Vercel):** Os itens adicionados à lista são temporários, pois a hospedagem serverless não permite gravação permanente em arquivos JSON (diferente de executar o projeto localmente, que funciona sem limitações). 
 
-<img width="1439" height="658" alt="image" src="https://github.com/user-attachments/assets/7fa96712-c75d-4626-88d4-0fbd90f2de3d" />
+<img width="1440" height="650" alt="image" src="https://github.com/user-attachments/assets/0c8d1fd8-24fe-4a69-9b7f-9e8f5608220d" />
 
 ### 4. Busca Instantânea & Filtros por Categoria
 A barra de pesquisa no topo filtra todo o catálogo em tempo real enquanto o usuário digita, ignorando maiúsculas e acentos (`normalize('NFD')`), enquanto o menu lateral permite alternar entre **Início**, **Minha Lista**, **Animes**, **Filmes** e **Séries**.
 
-<img width="1440" height="640" alt="image" src="https://github.com/user-attachments/assets/e4fa63c7-d5eb-4026-a80a-fa49401257d0" />
+<img width="1440" height="647" alt="image" src="https://github.com/user-attachments/assets/9a00419a-9e5b-4717-8e7b-d0fef4b132be" />
 
 ### 5. Perfil Personalizável & Modo Convidado (Avatares em Emoji)
 Para manter a experiência leve e segura sem necessidade de criar conta ou senha, o **NexSteam** inicia automaticamente como **Convidado** com um aviso interativo no topo. Ao clicar no perfil, o usuário pode definir seu **nickname** e escolher um **avatar em emoji**, mantendo o acesso completo à **Minha Lista** mesmo sem configurar um perfil.
 
-*(Arraste aqui o print do aviso de modo convidado / modal de escolha de nickname e avatar em emoji)*
+<img width="1439" height="518" alt="image" src="https://github.com/user-attachments/assets/40082b8a-81d4-4bcb-840e-40f3d443d097" />
 
 ---
 
