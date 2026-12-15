@@ -15,7 +15,7 @@
 ![Google Gemini](https://img.shields.io/badge/Google%20Gemini%20Pro-8E75B2?style=for-the-badge&logo=googlegemini&logoColor=white)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
 
-> Uma plataforma de streaming full-stack desenvolvida com **Node.js** e **Express.js**, integrando múltiplas APIs externas para montagem de catálogo dinâmico, player de trailers em modais, tradução de sinopses sob demanda, perfil personalizável e modo visitante e persistência de favoritos em JSON (`+ Minha lista`).
+> Uma plataforma de streaming full-stack desenvolvida com **Node.js** e **Express.js**, integrando múltiplas APIs externas para montagem de catálogo dinâmico, player de trailers em modais, tradução de sinopses sob demanda, perfil personalizável, modo visitante e persistência de favoritos em JSON (`+ Minha lista`).
 
 ---
 
