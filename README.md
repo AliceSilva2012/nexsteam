@@ -98,7 +98,7 @@ Ao clicar na capa de qualquer card, um modal interativo exibe o player oficial d
 O usuário pode adicionar ou remover títulos diretamente pelos cards, pelo Banner Hero ou por dentro do Modal. Cada alteração dispara `POST /api/favoritos` ou `DELETE /api/favoritos/:id`, sincronizando o estado visual (`+ Minha Lista` ↔ `✓ Na Lista`) e gravando os dados no arquivo local `favoritos.json` via módulo `fs`.
 
 > [!IMPORTANT]
-> **Modo demonstração (Vercel):** Os itens adicionados à lista são temporários, pois a hospedagem serverless não permite gravação permanente em arquivos JSON (diferente de executar o projeto localmente, que funciona sem limitações). 
+> **Demonstração (Vercel):** Os itens adicionados à lista são temporários, pois a hospedagem serverless não permite gravação permanente em arquivos JSON (diferente de executar o projeto localmente, que funciona sem limitações). 
 
 <img width="1440" height="650" alt="image" src="https://github.com/user-attachments/assets/0c8d1fd8-24fe-4a69-9b7f-9e8f5608220d" />
 
