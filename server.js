@@ -226,37 +226,34 @@ const trailersYoutube = {
     'Monsters, Inc.': 'iRh2kF-1X2E',
     'Cruella (film)': 'p78Y5-zS3kY',
 
-    // --- SÉRIES ---
     'The Chosen': '2Y9Wc_waDNs',
-    'Hawkeye': '',
-    'Ms. Marvel': '',
-    'Sugar Rush': '',
-    'Moon Knight': '',
-    'Bake Off Brasil: Mão na Massa': '',
-    'Sam & Cat': '',
-    'Everybody Hates Chris': '',
+    'Hawkeye': 'C-Wi9qu--0k',
+    'Ms. Marvel': '9fhKtle7Ivg',
+    'Sugar Rush': 'm18b2l5F4JI',
+    'Moon Knight': 'DFa0evfX96s',
+    'Bake Off Brasil: Mão na Massa': 'e1jOJ6HMnkk',
+    'Sam & Cat': 'GZV0UPijpWs',
+    'Everybody Hates Chris': 'mZEKZgb1b_U',
 
-    // --- ANIMES ---
-    'Dragon Ball': '',
-    'Dragon Ball Z': '',
-    'Dr. Stone': '',
-    'Vinland Saga': '',
-    'Spy x Family': '',
-    'Spy × Family Code: White': '',
-    'Haikyu!!': '',
-    'Pokémon': '',
-    'Frieren: Beyond Journey\'s End': '',
-    'My Hero Academia': '',
+    'Dragon Ball': 'yXBw6YJB3uE&list=RDyXBw6YJB3uE&start_radio=1',
+    'Dragon Ball Z': 'VuY0ABWfjSE&list=RDVuY0ABWfjSE&start_radio=1',
+    'Dr. Stone': 'vHtZhVtEu04',
+    'Vinland Saga': 'H3fS-bZ4e2E',
+    'Spy x Family': '0CJr6AfE2rY',
+    'Spy × Family Code: White': 'w-cBwyKiwoo',
+    'Haikyu!!': 'FCGlYoG2Ew0',
+    'Pokémon': 'nS0ico6na_U',
+    'Frieren: Beyond Journey\'s End': 'eXjbk-4ljgc',
+    'My Hero Academia': 'kUtQw_r7oFY',
 
-    // --- DESENHOS & ANIMAÇÕES ---
-    'The Powerpuff Girls': '',
-    'SpongeBob SquarePants': '',
-    'Zig & Sharko': '',
-    'Teen Titans Go!': '',
-    'Irmão do Jorel': '',
-    'Ben 10': '',
-    'Totally Spies!': '',
-    'DC Super Hero Girls': ''
+    'The Powerpuff Girls': 'YvINnKvYWGg',
+    'SpongeBob SquarePants': 'aHvFnTg1ecs',
+    'Zig & Sharko': 'cm2QhdD1IB4',
+    'Teen Titans Go!': 'ekEj2CaRqdA',
+    'Irmão do Jorel': 'pHAOjvEpxrs',
+    'Ben 10': 'sO2UJ7elDy0',
+    'Totally Spies!': 'zn7ZkDbVJhk',
+    'DC Super Hero Girls': 'VhMwb170IPA'
 };
 
 const minhasSecoes = {
@@ -376,6 +373,38 @@ function extrairIdYoutube(linkOuId) {
     if (!linkOuId) return '';
     const match = linkOuId.match(/(?:v=|youtu\.be\/|embed\/)([a-zA-Z0-9_-]{11})/);
     return match ? match[1] : linkOuId.trim();
+}
+
+// Busca a seção "Plot" (história do filme) na Wikipedia pra não mostrar só quem dirigiu e o elenco
+async function buscarEnredoWiki(titulo) {
+    try {
+        const slug = encodeURIComponent(titulo.replace(/ /g, '_'));
+        const headers = { 'User-Agent': 'NexSteamApp/1.0 (estudo)' };
+
+        // Primeiro lista as seções do artigo pra descobrir o número da seção "Plot" ou "Premise"
+        const resSecoes = await fetch(`https://en.wikipedia.org/w/api.php?action=parse&page=${slug}&prop=sections&format=json`, { headers });
+        if (!resSecoes.ok) return '';
+        const dadosSecoes = await resSecoes.json();
+
+        const secoes = dadosSecoes.parse?.sections || [];
+        const secaoPlot = secoes.find(s => ['plot', 'premise', 'synopsis', 'story'].includes(s.line.toLowerCase()));
+        if (!secaoPlot) return ''; //se o filme ainda não lançou (tipo Toy Story 5) e não tem "Plot", devolve vazio pra usar o resumo normal
+
+        // Puxa o texto limpo só daquela seção do enredo
+        const resTexto = await fetch(`https://en.wikipedia.org/w/api.php?action=parse&page=${slug}&section=${secaoPlot.index}&prop=text&disableeditsection=1&format=json`, { headers });
+        if (!resTexto.ok) return '';
+        const dadosTexto = await resTexto.json();
+
+        const html = dadosTexto.parse?.text?.['*'] || '';
+        const paragrafos = [...html.matchAll(/<p[^>]*>([\s\S]*?)<\/p>/g)]
+            .map(m => m[1].replace(/<[^>]*>?/gm, '').replace(/\[\d+\]/g, '').trim())
+            .filter(Boolean); //limpa tags HTML e aquelas referências tipo [1] [2] da Wikipedia
+
+        if (paragrafos.length === 0) return '';
+        return paragrafos.slice(0, 2).join(' '); //pega os 2 primeiros parágrafos da história pra sinopse ficar completa e direta
+    } catch {
+        return '';
+    }
 }
 
 async function buscarTitulo(titulo) {
