@@ -108,7 +108,7 @@ A barra de pesquisa no topo filtra todo o catálogo em tempo real enquanto o usu
 <img width="1440" height="647" alt="image" src="https://github.com/user-attachments/assets/9a00419a-9e5b-4717-8e7b-d0fef4b132be" />
 
 ### 5. Perfil Personalizável & Modo Visitante (Avatares em Emoji)
-Para manter a experiência leve e segura sem necessidade de criar conta ou senha, o **NexSteam** inicia automaticamente como **Convidado** com um aviso interativo no topo. Ao clicar no perfil, o usuário pode definir seu **nickname** e escolher um **avatar em emoji**, mantendo o acesso completo à **Minha Lista** mesmo sem configurar um perfil.
+Para manter a experiência leve e segura sem necessidade de criar conta ou senha, o **NexSteam** inicia automaticamente como **Visitante** com um aviso interativo no topo. Ao clicar no perfil, o usuário pode definir seu **nickname** e escolher um **avatar em emoji**, mantendo o acesso completo à **Minha Lista** mesmo sem configurar um perfil.
 
 <img width="1439" height="518" alt="image" src="https://github.com/user-attachments/assets/40082b8a-81d4-4bcb-840e-40f3d443d097" />
 
