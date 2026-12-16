@@ -98,7 +98,7 @@ Ao clicar na capa de qualquer card, um modal interativo exibe o player oficial d
 O usuário pode adicionar ou remover títulos diretamente pelos cards, pelo Banner Hero ou por dentro do Modal. Cada alteração dispara `POST /api/favoritos` ou `DELETE /api/favoritos/:id`, sincronizando o estado visual (`+ Minha Lista` ↔ `✓ Na Lista`) e gravando os dados no arquivo local `favoritos.json` via módulo `fs`.
 
 > [!IMPORTANT]
-> **Modo demonstração (Vercel):** Os itens adicionados à lista são temporários, pois a hospedagem serverless não permite gravação permanente em arquivos JSON (diferente de executar o projeto localmente, que funciona sem limitações). 
+> **Demonstração (Vercel):** Os itens adicionados à lista são temporários, pois a hospedagem serverless não permite gravação permanente em arquivos JSON (diferente de executar o projeto localmente, que funciona sem limitações). 
 
 <img width="1440" height="650" alt="image" src="https://github.com/user-attachments/assets/0c8d1fd8-24fe-4a69-9b7f-9e8f5608220d" />
 
@@ -107,8 +107,8 @@ A barra de pesquisa no topo filtra todo o catálogo em tempo real enquanto o usu
 
 <img width="1440" height="647" alt="image" src="https://github.com/user-attachments/assets/9a00419a-9e5b-4717-8e7b-d0fef4b132be" />
 
-### 5. Perfil Personalizável & Modo Convidado (Avatares em Emoji)
-Para manter a experiência leve e segura sem necessidade de criar conta ou senha, o **NexSteam** inicia automaticamente como **Convidado** com um aviso interativo no topo. Ao clicar no perfil, o usuário pode definir seu **nickname** e escolher um **avatar em emoji**, mantendo o acesso completo à **Minha Lista** mesmo sem configurar um perfil.
+### 5. Perfil Personalizável & Modo Visitante (Avatares em Emoji)
+Para manter a experiência leve e segura sem necessidade de criar conta ou senha, o **NexSteam** inicia automaticamente como **Visitante** com um aviso interativo no topo. Ao clicar no perfil, o usuário pode definir seu **nickname** e escolher um **avatar em emoji**, mantendo o acesso completo à **Minha Lista** mesmo sem configurar um perfil.
 
 <img width="1439" height="518" alt="image" src="https://github.com/user-attachments/assets/40082b8a-81d4-4bcb-840e-40f3d443d097" />
 
@@ -134,7 +134,7 @@ Para manter a experiência leve e segura sem necessidade de criar conta ou senha
 - **🔗 NexSteam:** [VEJA ESTE PROJETO NO SEU NAVEGADOR!](https://nexsteam.vercel.app)
 
 > [!NOTE]
-> **Sobre a persistência de dados online:** Como a aplicação utiliza o módulo nativo `fs` do Node.js para salvar a **Minha Lista** em um arquivo local (`favoritos.json`), a funcionalidade de persistência em disco funciona apenas ao executar o projeto localmente. Na versão hospedada na Vercel, devido às restrições de sistema de arquivos somente leitura (*read-only*) de ambientes *serverless*, as alterações na lista não ficam salvas permanentemente entre sessões.
+> **Sobre a persistência de dados online (explicação detalhada):** Como a aplicação utiliza o módulo nativo `fs` do Node.js para salvar a **Minha Lista** em um arquivo local (`favoritos.json`), a funcionalidade de persistência em disco funciona apenas ao executar o projeto localmente. Na versão hospedada na Vercel, devido às restrições de sistema de arquivos somente leitura (*read-only*) de ambientes *serverless*, as alterações na lista não ficam salvas permanentemente entre sessões.
 
 ---
 
