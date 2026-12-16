@@ -175,14 +175,88 @@ const titulosExibicao = {
     'Everybody Hates Chris': 'Todo Mundo Odeia o Chris'
 };
 
-// Lista opcional: se quiser forçar algum link ou ID manual do YouTube, coloca aqui (o que não estiver aqui, o sistema busca dublado automático)
-const trailersYoutube = {};
+// Cola aqui o link inteiro do YouTube (ou só o ID de 11 letras) de cada título; o que ficar vazio '' mostra o botão de buscar no YouTube dentro do modal
+const trailersYoutube = {
+    // --- FILMES ---
+    'Sing (2016 American film)': 'IMvAtnq4q28',
+    'The Fantastic Four: First Steps': 'CcSIvhDlYWw',
+    'Spider-Man: Brand New Day': 'PlulyWs1kS4',
+    'Spider-Man: Homecoming': 'ntE5Jmsol70',
+    'Spider-Man: No Way Home': 'CyiiEJRZjSU',
+    'Spider-Man (2002 film)': 't06RUxPbp_c',
+    'Spider-Man 2': 'swi0wu35tB4',
+    'Spider-Man 3': 'qSYy37c0q1Q',
+    'The Amazing Spider-Man (film)': '6nzNdpJ3qMo',
+    'The Amazing Spider-Man 2': 'PfUDLzyC1cM',
+    'Spider-Man: Across the Spider-Verse': 'ME0QiRVsmVI',
+    'Hotel Transylvania (film)': 'WtyiO4ZpbmM',
+    'Hotel Transylvania 2': 'KCQF_AmayN0',
+    'Hotel Transylvania 3: Summer Vacation': 'ADjK_GiY9EE',
+    'Hotel Transylvania: Transformania': '',
+    'The Book of Life (2014 film)': 'LUpkLYtz1OY',
+    'The Secret Life of Pets': '9Ia6FKg_IUU',
+    'Bee Movie': '_4CuTh-5So8',
+    'Thunderbolts*': 'MaLy0D2FTDc',
+    'Rio (2011 film)': 'd37-kpW5Koo',
+    'Rio 2': '_QNrbbGpLrc',
+    'The Nut Job': 'UhrvFjjCDyo',
+    'The Nut Job 2: Nutty by Nature': 'N9RBk4kUD0c',
+    'Home Alone': '1iZBw5Qybuo',
+    'The Avengers (2012 film)': 'KeNEGtsCWEk',
+    'Avengers: Infinity War': '4jGRyEa2jhE',
+    'Iron Man 2': 'msxQMX9Nczk',
+    'Iron Man 3': 'igfXmU1r_mc',
+    'Guardians of the Galaxy (film)': '8VN_l57QWyQ',
+    'Captain America: The First Avenger': '-006iHDHK34',
+    'Captain America: The Winter Soldier': 't8uUxzKDy-8',
+    'Black Widow (2021 film)': 'uNAxHLp7wv8',
+    'Despicable Me (film)': 'JaL4yPd9GtI',
+    'Despicable Me 2': 'rLFo-29judY',
+    'Despicable Me 3': '9XEHAP9UGfY',
+    'Despicable Me 4': 'seSIJf5mhPE',
+    'Minions (film)': 'ly-GueGW3_s',
+    'Wreck-It Ralph': 'MsoG4LnjhL0',
+    'The Incredibles': 'ZQWrb5kMqIc',
+    'Incredibles 2': '88iRZGS_uq0',
+    'Toy Story': 'guuITAMh2eo',
+    'Toy Story 2': 'yQyrGdtgBVA',
+    'Toy Story 3': 'LC-ZG_Ovrlo',
+    'Toy Story 5': '-YbiBclEEgo',
+    'Moana (2016 film)': 'XL4Tf1Eohv8',
+    'Monsters, Inc.': 'iRh2kF-1X2E',
+    'Cruella (film)': 'p78Y5-zS3kY',
 
-// Dicas opcionais pra ajudar a busca automática quando o nome é muito genérico (sem precisar caçar link)
-const dicasBuscaTrailer = {
-    'Ben 10': 'Ben 10 desenho clássico abertura português',
-    'The Chosen': 'The Chosen série trailer oficial dublado',
-    'Pokémon': 'Pokémon anime abertura português'
+    // --- SÉRIES ---
+    'The Chosen': '2Y9Wc_waDNs',
+    'Hawkeye': '',
+    'Ms. Marvel': '',
+    'Sugar Rush': '',
+    'Moon Knight': '',
+    'Bake Off Brasil: Mão na Massa': '',
+    'Sam & Cat': '',
+    'Everybody Hates Chris': '',
+
+    // --- ANIMES ---
+    'Dragon Ball': '',
+    'Dragon Ball Z': '',
+    'Dr. Stone': '',
+    'Vinland Saga': '',
+    'Spy x Family': '',
+    'Spy × Family Code: White': '',
+    'Haikyu!!': '',
+    'Pokémon': '',
+    'Frieren: Beyond Journey\'s End': '',
+    'My Hero Academia': '',
+
+    // --- DESENHOS & ANIMAÇÕES ---
+    'The Powerpuff Girls': '',
+    'SpongeBob SquarePants': '',
+    'Zig & Sharko': '',
+    'Teen Titans Go!': '',
+    'Irmão do Jorel': '',
+    'Ben 10': '',
+    'Totally Spies!': '',
+    'DC Super Hero Girls': ''
 };
 
 const minhasSecoes = {
@@ -304,62 +378,12 @@ function extrairIdYoutube(linkOuId) {
     return match ? match[1] : linkOuId.trim();
 }
 
-// Função inteligente que analisa os 10 primeiros resultados do YouTube, bloqueia fan-made e escolhe o trailer oficial dublado
-async function buscarTrailerPtBr(tituloOriginal, nomeTitulo, ehFilme) {
-    try {
-        const consulta = dicasBuscaTrailer[tituloOriginal] || (
-            ehFilme
-                ? `${nomeTitulo} trailer oficial dublado`
-                : `${nomeTitulo} trailer OR abertura oficial dublado`
-        ); //adapta a pesquisa se for filme ou série/desenho (ou usa uma dica específica se tiver)
-
-        const urlBusca = `https://www.youtube.com/results?search_query=${encodeURIComponent(consulta)}`;
-        const resposta = await fetch(urlBusca, {
-            headers: { 'User-Agent': 'Mozilla/5.0' } //finge que é um navegador normal pro YouTube não bloquear a busca
-        });
-        const html = await resposta.text(); //pega o código da página de resultados
-
-        // Captura os pares de videoId e título dos primeiros resultados da página
-        const regexVideos = /"videoRenderer":\{"videoId":"([a-zA-Z0-9_-]{11})".*?"title":\{"runs":\[\{"text":"(.*?)"\}/g;
-        const candidatos = [];
-        let match;
-
-        while ((match = regexVideos.exec(html)) !== null && candidatos.length < 10) {
-            const id = match[1];
-            const tituloVideo = match[2].toLowerCase();
-
-            // Ignora montagens de fãs, reacts e trailers falsos
-            const palavrasBloqueadas = ['fan', 'concept', 'live action', 'paródia', 'parodia', 'react', 'análise', 'explicado'];
-            if (palavrasBloqueadas.some(p => tituloVideo.includes(p))) continue;
-
-            // Dá nota maior para vídeos oficiais e dublados
-            let pontos = 0;
-            if (tituloVideo.includes('oficial') || tituloVideo.includes('official')) pontos += 3;
-            if (tituloVideo.includes('dublado') || tituloVideo.includes('pt-br') || tituloVideo.includes('português')) pontos += 3;
-            if (tituloVideo.includes('trailer') || tituloVideo.includes('abertura')) pontos += 2;
-
-            candidatos.push({ id, pontos });
-        }
-
-        // Ordena do melhor candidato pro menor e devolve o campeão
-        candidatos.sort((a, b) => b.pontos - a.pontos);
-        if (candidatos.length > 0) return candidatos[0].id;
-
-        // Plano B: se tudo foi filtrado, pega o primeiro vídeo normal da página pra não ficar sem nada
-        const fallback = html.match(/"videoId":"([a-zA-Z0-9_-]{11})"/);
-        return fallback ? fallback[1] : '';
-    } catch {
-        return ''; //se der algum erro de rede, não quebra o catálogo
-    }
-}
-
 async function buscarTitulo(titulo) {
-    const tituloPtBr = titulosExibicao[titulo] || titulo; //pega o nome traduzido em português primeiro (pra usar na capa e na busca do trailer)
-    const ehFilme = listaDeFilmes.has(titulo); //verifica se é filme ou série/desenho pra melhorar a busca do trailer
-    const trailerIdFinal = extrairIdYoutube(trailersYoutube[titulo]) || await buscarTrailerPtBr(titulo, tituloPtBr, ehFilme); //se tiver link/ID fixo na lista usa ele, senão caça o trailer dublado inteligente no YouTube
+    const tituloPtBr = titulosExibicao[titulo] || titulo; //pega o nome traduzido em português primeiro (pra usar na capa)
+    const trailerIdFinal = extrairIdYoutube(trailersYoutube[titulo]); //pega o link ou ID manual da lista trailersYoutube
 
     try {
-        if (ehFilme) {
+        if (listaDeFilmes.has(titulo)) {
             const urlWiki = `https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(titulo.replace(/ /g, '_'))}`; //API 1 do Wikepedia, que serve pra pegar o resumo de um filme ou série, incluindo a imagem de capa
             const resposta = await fetch(urlWiki, {
                 headers: { 'User-Agent': 'NexSteamApp/1.0 (estudo)' }
