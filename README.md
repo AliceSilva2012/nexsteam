@@ -134,7 +134,7 @@ Para manter a experiência leve e segura sem necessidade de criar conta ou senha
 - **🔗 NexSteam:** [VEJA ESTE PROJETO NO SEU NAVEGADOR!](https://nexsteam.vercel.app)
 
 > [!NOTE]
-> **Sobre a persistência de dados online:** Como a aplicação utiliza o módulo nativo `fs` do Node.js para salvar a **Minha Lista** em um arquivo local (`favoritos.json`), a funcionalidade de persistência em disco funciona apenas ao executar o projeto localmente. Na versão hospedada na Vercel, devido às restrições de sistema de arquivos somente leitura (*read-only*) de ambientes *serverless*, as alterações na lista não ficam salvas permanentemente entre sessões.
+> **Sobre a persistência de dados online (explicação detalhada):** Como a aplicação utiliza o módulo nativo `fs` do Node.js para salvar a **Minha Lista** em um arquivo local (`favoritos.json`), a funcionalidade de persistência em disco funciona apenas ao executar o projeto localmente. Na versão hospedada na Vercel, devido às restrições de sistema de arquivos somente leitura (*read-only*) de ambientes *serverless*, as alterações na lista não ficam salvas permanentemente entre sessões.
 
 ---
 
