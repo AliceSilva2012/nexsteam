@@ -23,7 +23,7 @@
 
 O projeto **NexSteam** (`nexsteam`) foi desenvolvido para praticar arquitetura full-stack, consumo assíncrono de APIs REST e manipulação de arquivos no back-end sem depender de bancos de dados externos.
 
-A aplicação reúne filmes, séries, desenhos, animes e animações em uma só interface inspirada em serviços de streaming modernos, combinando dados obtidos em tempo real da **Wikipedia REST API** e da **TVMaze API** com cache em memória no servidor, perfil local personalizável sem necessidade de cadastro, além de um sistema completo de **Minha Lista** salvo diretamente em disco (`favoritos.json`) por meio do módulo nativo `fs` do Node.js.
+A aplicação reúne filmes, séries, desenhos, animes e animações em uma só interface inspirada em serviços de streaming modernos, combinando dados obtidos em tempo real da **Wikipedia REST API** e da **TVMaze API** com cache em memória no servidor, perfil local personalizável sem necessidade de cadastro, além de um sistema de **Minha Lista** salvo diretamente em disco (`favoritos.json`) por meio do módulo nativo `fs` do Node.js.
 
 ---
 
@@ -133,9 +133,6 @@ Para manter a experiência leve e segura sem necessidade de criar conta ou senha
 
 - **🔗 NexSteam:** [VEJA ESTE PROJETO NO SEU NAVEGADOR!](https://nexsteam.vercel.app)
 
-> [!NOTE]
-> **Sobre a persistência de dados online (explicação detalhada):** Como a aplicação utiliza o módulo nativo `fs` do Node.js para salvar a **Minha Lista** em um arquivo local (`favoritos.json`), a funcionalidade de persistência em disco funciona apenas ao executar o projeto localmente. Na versão hospedada na Vercel, devido às restrições de sistema de arquivos somente leitura (*read-only*) de ambientes *serverless*, as alterações na lista não ficam salvas permanentemente entre sessões.
-
 ---
 
 
@@ -192,10 +189,11 @@ nexsteam/
 │   ├── index.html
 │   ├── style.css
 │   └── script.js
-├── favoritos.json
+├── favoritos.json   # É gerado quando adiciona alguma coisa na sua lista, não precisa criar o arquivo na raiz do projeto. 
 ├── LICENSE
 ├── package.json
 ├── package-lock.json
+├── perfil.json      # É gerado quando cria sua própria conta, não precisa criar o arquivo na raiz do projeto. 
 ├── README.md
 ├── server.js
 ├── vercel.json
