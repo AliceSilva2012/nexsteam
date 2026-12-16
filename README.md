@@ -189,10 +189,11 @@ nexsteam/
 │   ├── index.html
 │   ├── style.css
 │   └── script.js
-├── favoritos.json (é gerado automaticamente, não precisa criar o arquivo na raiz do projeto) 
+├── favoritos.json   # É gerado quando adiciona alguma coisa na sua lista, não precisa criar o arquivo na raiz do projeto. 
 ├── LICENSE
 ├── package.json
 ├── package-lock.json
+├── perfil.json      # É gerado quando cria sua própria conta, não precisa criar o arquivo na raiz do projeto. 
 ├── README.md
 ├── server.js
 ├── vercel.json
