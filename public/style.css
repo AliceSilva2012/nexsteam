@@ -670,10 +670,6 @@ header p {
     display: none;
 }
 
-/* =========================================
-   RESPONSIVIDADE (Tablets e Celulares)
-   ========================================= */
-
 @media (max-width: 900px) {
     .layout-app {
         flex-direction: column;
@@ -805,4 +801,96 @@ header p {
     .grade-avatares {
         grid-template-columns: repeat(4, 1fr);
     }
+}
+
+@keyframes pulsoSkeleton {
+    0%, 100% {
+        background-color: #242424;
+    }
+    50% {
+        background-color: #323232;
+    }
+}
+
+.skeleton-bloco {
+    animation: pulsoSkeleton 1.4s ease-in-out infinite;
+    border-radius: 6px;
+}
+
+.hero-skeleton {
+    pointer-events: none;
+}
+
+.skeleton-tag {
+    width: 110px;
+    height: 24px;
+    border-radius: 4px;
+}
+
+.skeleton-titulo-hero {
+    width: 68%;
+    height: 36px;
+    border-radius: 6px;
+}
+
+.skeleton-linha {
+    width: 100%;
+    height: 15px;
+    border-radius: 4px;
+}
+
+.skeleton-linha.curta {
+    width: 72%;
+}
+
+.skeleton-botoes-hero {
+    display: flex;
+    gap: 12px;
+    margin-top: 6px;
+}
+
+.skeleton-btn-hero {
+    width: 145px;
+    height: 42px;
+    border-radius: 6px;
+}
+
+.skeleton-poster-hero {
+    width: 190px;
+    height: 275px;
+    border-radius: 10px;
+    flex-shrink: 0;
+}
+
+.skeleton-titulo-secao {
+    width: 180px;
+    height: 24px;
+    margin-bottom: 14px;
+}
+
+.card-skeleton {
+    pointer-events: none;
+}
+
+.card-skeleton:hover {
+    transform: none;
+    box-shadow: none;
+    outline: none;
+}
+
+.skeleton-capa {
+    width: 100%;
+    height: 250px;
+    border-radius: 0;
+}
+
+.skeleton-titulo-card {
+    width: 85%;
+    height: 16px;
+}
+
+.skeleton-btn-card {
+    width: 100%;
+    height: 32px;
+    border-radius: 5px;
 }

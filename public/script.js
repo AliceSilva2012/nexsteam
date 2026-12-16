@@ -1,526 +1,513 @@
-// Ponte entre o front-end e o back-end, este script é responsável por carregar os dados do catálogo de filmes, gerenciar a lista de favoritos do usuário e atualizar a interface do usuário conforme necessário.
-let todasAsSecoes = [];
-let mostrandoTraducao = false;
-let minhaLista = [];
-let filtroAtual = 'todos';
-let termoBusca = '';
-let itemModalAtual = null;
-let itemDestaque = null;
+process.env.NODE_TLS_REJECT_UNAUTHORIZED = '0'; //ignora erro de certificado SSL local no mac
 
-// Estado do Perfil (começa como Visitante)
-let perfilAtual = {
+const express = require('express'); //importa o express
+const fs = require('fs'); //módulo nativo do Node para ler e gravar arquivos: o fs (File System)
+const path = require('path'); //ajuda a montar caminhos de arquivos sem erro: o path (Path System), que serve pra montar caminhos de arquivos e rodar lisinho, independente do sistema operacional
+const app = express(); //cria o servidor
+
+const pastaPublic = path.join(__dirname, 'public');
+app.use(express.static(pastaPublic)); //entrega automaticamente os arquivos da pasta public
+app.use(express.json({ limit: '5mb' })); //permite que o servidor receba dados em JSON do front-end (com limite maior para foto de perfil)
+
+app.get('/', (req, res) => {
+    res.sendFile(path.join(pastaPublic, 'index.html'));
+});
+
+const ARQUIVO_FAVORITOS = process.env.VERCEL
+    ? path.join('/tmp', 'favoritos.json')
+    : path.join(__dirname, 'favoritos.json');
+
+const ARQUIVO_PERFIL = process.env.VERCEL
+    ? path.join('/tmp', 'perfil.json')
+    : path.join(__dirname, 'perfil.json');
+
+const PERFIL_PADRAO = {
     nick: 'Visitante',
     avatarTipo: 'inicial',
     avatarValor: '?'
 };
-let rascunhoPerfil = { ...perfilAtual };
-let avisoVisitanteDispensado = false;
 
-async function carregarCatalogo() {
-    await carregarPerfil();
-
-    const [resCatalogo, resFavoritos] = await Promise.all([
-        fetch('/api/filmes'),
-        fetch('/api/favoritos')
-    ]);
-
-    todasAsSecoes = await resCatalogo.json();
-    minhaLista = await resFavoritos.json();
-
-    escolherDestaque();
-    atualizarTela();
-    configurarMenuSidebar();
-    configurarModal();
-    configurarModalPerfil();
-    configurarBusca();
+// Funções auxiliares do "banco de dados" em JSON (não é nada relacionado a SQL, é um arquivo JSON local)
+function lerFavoritos() {
+    try {
+        if (!fs.existsSync(ARQUIVO_FAVORITOS)) {
+            fs.writeFileSync(ARQUIVO_FAVORITOS, '[]', 'utf-8');
+        }
+        const conteudo = fs.readFileSync(ARQUIVO_FAVORITOS, 'utf-8');
+        return JSON.parse(conteudo);
+    } catch {
+        return [];
+    }
 }
 
-async function carregarPerfil() {
-    const salvoLocal = localStorage.getItem('nexsteam_perfil');
-    if (salvoLocal) {
-        try {
-            perfilAtual = JSON.parse(salvoLocal);
-            aplicarPerfilNaInterface();
-            return;
-        } catch {
-            // Se falhar o parse local, busca do servidor
-        }
+function salvarFavoritos(lista) {
+    try {
+        fs.writeFileSync(ARQUIVO_FAVORITOS, JSON.stringify(lista, null, 2), 'utf-8');
+    } catch (erro) {
+        console.warn('Aviso ao salvar favoritos:', erro.message);
     }
+}
+
+function lerPerfil() {
+    try {
+        if (!fs.existsSync(ARQUIVO_PERFIL)) {
+            fs.writeFileSync(ARQUIVO_PERFIL, JSON.stringify(PERFIL_PADRAO, null, 2), 'utf-8');
+        }
+        const conteudo = fs.readFileSync(ARQUIVO_PERFIL, 'utf-8');
+        return JSON.parse(conteudo);
+    } catch {
+        return PERFIL_PADRAO;
+    }
+}
+
+function salvarPerfil(perfil) {
+    try {
+        fs.writeFileSync(ARQUIVO_PERFIL, JSON.stringify(perfil, null, 2), 'utf-8');
+    } catch (erro) {
+        console.warn('Aviso ao salvar perfil:', erro.message);
+    }
+}
+
+let cacheCatalogo = null;
+
+const listaDeFilmes = new Set([
+    'Sing (2016 American film)',
+    'The Fantastic Four: First Steps',
+    'Spider-Man: Brand New Day',
+    'The Secret Life of Pets',
+    'Bee Movie',
+    'Rio (2011 film)',
+    'Thunderbolts*',
+    'Rio 2',
+    'Spider-Man: Across the Spider-Verse',
+    'The Nut Job',
+    'The Nut Job 2: Nutty by Nature',
+    'Home Alone',
+    'Avengers: Infinity War',
+    'Iron Man 3',
+    'Guardians of the Galaxy (film)',
+    'Captain America: The First Avenger',
+    'Captain America: The Winter Soldier',
+    'Black Widow (2021 film)',
+    'Despicable Me (film)',
+    'Despicable Me 2',
+    'Despicable Me 3',
+    'Despicable Me 4',
+    'Minions (film)',
+    'Spider-Man (2002 film)',
+    'Spider-Man 2',
+    'Spider-Man 3',
+    'The Amazing Spider-Man (film)',
+    'The Amazing Spider-Man 2',
+    'Spider-Man: Homecoming',
+    'Spider-Man: No Way Home',
+    'The Book of Life (2014 film)',
+    'Hotel Transylvania (film)',
+    'Hotel Transylvania 2',
+    'Hotel Transylvania 3: Summer Vacation',
+    'Hotel Transylvania: Transformania',
+    'Spy × Family Code: White',
+    'Wreck-It Ralph',
+    'The Incredibles',
+    'Incredibles 2',
+    'Toy Story',
+    'Toy Story 2',
+    'Toy Story 3',
+    'Toy Story 5',
+    'Moana (2016 film)',
+    'Monsters, Inc.',
+    'Cruella (film)',
+    'Iron Man 2',
+    'The Avengers (2012 film)'
+]);
+
+const titulosExibicao = {
+    'Sing (2016 American film)': 'Sing - Quem Canta Seus Males Espanta',
+    'The Fantastic Four: First Steps': 'Quarteto Fantástico: Primeiros Passos',
+    'Spider-Man: Brand New Day': 'Homem-Aranha: Um Novo Dia',
+    'The Secret Life of Pets': 'Pets: A Vida Secreta dos Bichos',
+    'Rio (2011 film)': 'Rio',
+    'Spider-Man: Across the Spider-Verse': 'Homem-Aranha: Através do Aranhaverso',
+    'The Nut Job': 'O Que Será de Nozes',
+    'The Nut Job 2: Nutty by Nature': 'O Que Será de Nozes 2',
+    'Home Alone': 'Esqueceram de Mim',
+    'Avengers: Infinity War': 'Vingadores: Guerra Infinita',
+    'Iron Man 3': 'Homem de Ferro 3',
+    'Guardians of the Galaxy (film)': 'Guardiões da Galáxia',
+    'Captain America: The First Avenger': 'Capitão América: O Primeiro Vingador',
+    'Captain America: The Winter Soldier': 'Capitão América 2: O Soldado Invernal',
+    'Black Widow (2021 film)': 'Viúva Negra',
+    'Despicable Me (film)': 'Meu Malvado Favorito',
+    'Despicable Me 2': 'Meu Malvado Favorito 2',
+    'Despicable Me 3': 'Meu Malvado Favorito 3',
+    'Despicable Me 4': 'Meu Malvado Favorito 4',
+    'Minions (film)': 'Minions',
+    'Spider-Man (2002 film)': 'Homem-Aranha',
+    'Spider-Man 2': 'Homem-Aranha 2',
+    'Spider-Man 3': 'Homem-Aranha 3',
+    'The Amazing Spider-Man (film)': 'O Espetacular Homem-Aranha',
+    'The Amazing Spider-Man 2': 'O Espetacular Homem-Aranha 2',
+    'Spider-Man: Homecoming': 'Homem-Aranha: De Volta ao Lar',
+    'Spider-Man: No Way Home': 'Homem-Aranha: Sem Volta Para Casa',
+    'The Book of Life (2014 film)': 'Festa no Céu',
+    'Hotel Transylvania (film)': 'Hotel Transilvânia',
+    'Hotel Transylvania 2': 'Hotel Transilvânia 2',
+    'Hotel Transylvania 3: Summer Vacation': 'Hotel Transilvânia 3: Férias Monstruosas',
+    'Hotel Transylvania: Transformania': 'Hotel Transilvânia: Transformonstrão',
+    'Sugar Rush': 'Esquadrão de Confeiteiros',
+    'The Powerpuff Girls': 'As Meninas Superpoderosas',
+    'Dragon Ball': 'Dragon Ball (Clássico)',
+    'Dragon Ball Z': 'Dragon Ball Z',
+    'Dr. Stone': 'Dr. STONE',
+    'Spy × Family Code: White': 'Spy x Family Código: Branco',
+    'Wreck-It Ralph': 'Detona Ralph',
+    'The Incredibles': 'Os Incríveis',
+    'Incredibles 2': 'Os Incríveis 2',
+    'Toy Story 5': 'Toy Story 5',
+    'Moana (2016 film)': 'Moana: Um Mar de Aventuras',
+    'Monsters, Inc.': 'Monstros S.A.',
+    'Cruella (film)': 'Cruella',
+    'Iron Man 2': 'Homem de Ferro 2',
+    'The Avengers (2012 film)': 'Os Vingadores',
+    'Moon Knight': 'Cavaleiro da Lua',
+    'Bake Off Brasil: Mão na Massa': 'Bake Off Brasil: Mão na Massa',
+    'Sam & Cat': 'Sam & Cat',
+    'Everybody Hates Chris': 'Todo Mundo Odeia o Chris'
+};
+
+// Cola aqui o link inteiro do YouTube (ou só o ID de 11 letras) de cada título; o que ficar vazio '' mostra o botão de buscar no YouTube dentro do modal
+const trailersYoutube = {
+    // --- FILMES ---
+    'Sing (2016 American film)': 'IMvAtnq4q28',
+    'The Fantastic Four: First Steps': 'CcSIvhDlYWw',
+    'Spider-Man: Brand New Day': 'PlulyWs1kS4',
+    'Spider-Man: Homecoming': 'ntE5Jmsol70',
+    'Spider-Man: No Way Home': 'CyiiEJRZjSU',
+    'Spider-Man (2002 film)': 't06RUxPbp_c',
+    'Spider-Man 2': 'swi0wu35tB4&t',
+    'Spider-Man 3': 'qSYy37c0q1Q',
+    'The Amazing Spider-Man (film)': '6nzNdpJ3qMo',
+    'The Amazing Spider-Man 2': 'PfUDLzyC1cM',
+    'Spider-Man: Across the Spider-Verse': 'ME0QiRVsmVI',
+    'Hotel Transylvania (film)': 'WtyiO4ZpbmM',
+    'Hotel Transylvania 2': 'KCQF_AmayN0',
+    'Hotel Transylvania 3: Summer Vacation': 'ADjK_GiY9EE',
+    'The Book of Life (2014 film)': 'LUpkLYtz1OY',
+    'The Secret Life of Pets': '9Ia6FKg_IUU',
+    'Bee Movie': '_4CuTh-5So8',
+    'Thunderbolts*': 'MaLy0D2FTDc',
+    'Rio (2011 film)': 'd37-kpW5Koo',
+    'Rio 2': '_QNrbbGpLrc',
+    'The Nut Job': 'UhrvFjjCDyo',
+    'The Nut Job 2: Nutty by Nature': 'N9RBk4kUD0c',
+    'Home Alone': '1iZBw5Qybuo',
+    'The Avengers (2012 film)': 'KeNEGtsCWEk',
+    'Avengers: Infinity War': '4jGRyEa2jhE',
+    'Iron Man 2': 'msxQMX9Nczk',
+    'Iron Man 3': 'igfXmU1r_mc',
+    'Guardians of the Galaxy (film)': '8VN_l57QWyQ',
+    'Captain America: The First Avenger': '-006iHDHK34',
+    'Captain America: The Winter Soldier': 't8uUxzKDy-8',
+    'Black Widow (2021 film)': 'uNAxHLp7wv8',
+    'Despicable Me (film)': 'JaL4yPd9GtI',
+    'Despicable Me 2': 'rLFo-29judY',
+    'Despicable Me 3': '9XEHAP9UGfY',
+    'Despicable Me 4': 'seSIJf5mhPE',
+    'Minions (film)': 'ly-GueGW3_s',
+    'Wreck-It Ralph': 'MsoG4LnjhL0',
+    'The Incredibles': 'ZQWrb5kMqIc',
+    'Incredibles 2': '88iRZGS_uq0',
+    'Toy Story': 'guuITAMh2eo',
+    'Toy Story 2': 'yQyrGdtgBVA',
+    'Toy Story 3': 'LC-ZG_Ovrlo',
+    'Toy Story 5': '-YbiBclEEgo',
+    'Moana (2016 film)': 'XL4Tf1Eohv8',
+    'Monsters, Inc.': 'iRh2kF-1X2E',
+    'Cruella (film)': 'p78Y5-zS3kY',
+
+    'The Chosen': '2Y9Wc_waDNs',
+    'Hawkeye': '',
+    'Ms. Marvel': '',
+    'Sugar Rush': '',
+    'Moon Knight': '',
+    'Bake Off Brasil: Mão na Massa': '',
+    'Sam & Cat': '',
+    'Everybody Hates Chris': '',
+
+    'Dragon Ball': '',
+    'Dragon Ball Z': '',
+    'Dr. Stone': '',
+    'Vinland Saga': '',
+    'Spy x Family': '',
+    'Spy × Family Code: White': '',
+    'Haikyu!!': '',
+    'Pokémon': '',
+    'Frieren: Beyond Journey\'s End': '',
+    'My Hero Academia': '',
+
+    'The Powerpuff Girls': '',
+    'SpongeBob SquarePants': '',
+    'Zig & Sharko': '',
+    'Teen Titans Go!': '',
+    'Irmão do Jorel': '',
+    'Ben 10': '',
+    'Totally Spies!': '',
+    'DC Super Hero Girls': ''
+};
+
+const minhasSecoes = {
+    'Filmes': [
+        'Sing (2016 American film)',
+        'The Fantastic Four: First Steps',
+        'Spider-Man: Brand New Day',
+        'Spider-Man: Homecoming',
+        'Spider-Man: No Way Home',
+        'Spider-Man (2002 film)',
+        'Spider-Man 2',
+        'Spider-Man 3',
+        'The Amazing Spider-Man (film)',
+        'The Amazing Spider-Man 2',
+        'Spider-Man: Across the Spider-Verse',
+        'Hotel Transylvania (film)',
+        'Hotel Transylvania 2',
+        'Hotel Transylvania 3: Summer Vacation',
+        'Hotel Transylvania: Transformania',
+        'The Book of Life (2014 film)',
+        'The Secret Life of Pets',
+        'Bee Movie',
+        'Thunderbolts*',
+        'Rio (2011 film)',
+        'Rio 2',
+        'The Nut Job',
+        'The Nut Job 2: Nutty by Nature',
+        'Home Alone',
+        'The Avengers (2012 film)',
+        'Avengers: Infinity War',
+        'Iron Man 2',
+        'Iron Man 3',
+        'Guardians of the Galaxy (film)',
+        'Captain America: The First Avenger',
+        'Captain America: The Winter Soldier',
+        'Black Widow (2021 film)',
+        'Despicable Me (film)',
+        'Despicable Me 2',
+        'Despicable Me 3',
+        'Despicable Me 4',
+        'Minions (film)',
+        'Wreck-It Ralph',
+        'The Incredibles',
+        'Incredibles 2',
+        'Toy Story',
+        'Toy Story 2',
+        'Toy Story 3',
+        'Toy Story 5',
+        'Moana (2016 film)',
+        'Monsters, Inc.',
+        'Cruella (film)'
+    ],
+    'Séries': [
+        'The Chosen',
+        'Hawkeye',
+        'Ms. Marvel',
+        'Sugar Rush',
+        'Moon Knight',
+        'Bake Off Brasil: Mão na Massa',
+        'Sam & Cat',
+        'Everybody Hates Chris'
+    ],
+    'Animes': [
+        'Dragon Ball',
+        'Dragon Ball Z',
+        'Dr. Stone',
+        'Vinland Saga',
+        'Spy x Family',
+        'Spy × Family Code: White',
+        'Haikyu!!',
+        'Pokémon',
+        'Frieren: Beyond Journey\'s End',
+        'My Hero Academia'
+    ],
+    'Ação & Heróis': [
+        'Spider-Man: Homecoming',
+        'Spider-Man: No Way Home',
+        'Spider-Man (2002 film)',
+        'Spider-Man 2',
+        'Spider-Man 3',
+        'The Amazing Spider-Man (film)',
+        'The Amazing Spider-Man 2',
+        'Spider-Man: Across the Spider-Verse',
+        'Hawkeye',
+        'Black Widow (2021 film)',
+        'Captain America: The Winter Soldier',
+        'Captain America: The First Avenger',
+        'Iron Man 2',
+        'Iron Man 3',
+        'The Avengers (2012 film)',
+        'Avengers: Infinity War',
+        'Guardians of the Galaxy (film)',
+        'The Incredibles',
+        'Incredibles 2',
+        'Moon Knight'
+    ],
+    'Desenhos & Animações': [
+        'The Powerpuff Girls',
+        'SpongeBob SquarePants',
+        'Zig & Sharko',
+        'Teen Titans Go!',
+        'Irmão do Jorel',
+        'Ben 10',
+        'Totally Spies!',
+        'DC Super Hero Girls'
+    ]
+};
+
+// Remove tags <p> e <b> que vêm no texto da sinopse do TVMaze
+function limparTagsHtml(texto) {
+    if (!texto) return 'Sinopse indisponível no momento.';
+    return texto.replace(/<[^>]*>?/gm, '');
+}
+
+// Extrai os 11 caracteres do ID caso você cole o link inteiro do YouTube na lista manual
+function extrairIdYoutube(linkOuId) {
+    if (!linkOuId) return '';
+    const match = linkOuId.match(/(?:v=|youtu\.be\/|embed\/)([a-zA-Z0-9_-]{11})/);
+    return match ? match[1] : linkOuId.trim();
+}
+
+async function buscarTitulo(titulo) {
+    const tituloPtBr = titulosExibicao[titulo] || titulo; //pega o nome traduzido em português primeiro (pra usar na capa)
+    const trailerIdFinal = extrairIdYoutube(trailersYoutube[titulo]); //pega o link ou ID manual da lista trailersYoutube
 
     try {
-        const res = await fetch('/api/perfil');
-        if (res.ok) {
-            perfilAtual = await res.json();
+        if (listaDeFilmes.has(titulo)) {
+            const urlWiki = `https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(titulo.replace(/ /g, '_'))}`; //API 1 do Wikepedia, que serve pra pegar o resumo de um filme ou série, incluindo a imagem de capa
+            const resposta = await fetch(urlWiki, {
+                headers: { 'User-Agent': 'NexSteamApp/1.0 (estudo)' }
+            });
+            if (!resposta.ok) return null;
+            const dados = await resposta.json();
+            if (!dados.thumbnail || !dados.thumbnail.source) return null;
+
+            return {
+                id: dados.pageid,
+                titulo: tituloPtBr,
+                imagem: dados.thumbnail.source,
+                sinopse: dados.extract || 'Sinopse indisponível no momento.',
+                trailerId: trailerIdFinal
+            };
+        } else {
+            const resposta = await fetch(`https://api.tvmaze.com/singlesearch/shows?q=${encodeURIComponent(titulo)}`); // API 2 do TVMaze, que serve pra pegar o resumo de uma série, incluindo a imagem de capa
+            if (!resposta.ok) return null;
+            const serie = await resposta.json();
+            return {
+                id: serie.id,
+                titulo: tituloPtBr,
+                imagem: serie.image ? serie.image.medium : '',
+                sinopse: limparTagsHtml(serie.summary),
+                trailerId: trailerIdFinal
+            };
         }
     } catch {
-        // Mantém o perfil Visitante padrão
-    }
-
-    aplicarPerfilNaInterface();
-}
-
-function renderizarAvatarElemento(elemento, perfil) {
-    if (perfil.avatarTipo === 'emoji' && perfil.avatarValor) {
-        elemento.textContent = perfil.avatarValor;
-    } else {
-        const inicial = perfil.nick === 'Visitante'
-            ? '?'
-            : (perfil.nick.trim().charAt(0).toUpperCase() || '?');
-        elemento.textContent = inicial;
+        return null;
     }
 }
 
-function aplicarPerfilNaInterface() {
-    const sidebarAvatar = document.getElementById('sidebar-avatar');
-    const sidebarNick = document.getElementById('sidebar-nick');
-    const sidebarStatus = document.getElementById('sidebar-status');
-    const avisoVisitante = document.getElementById('aviso-visitante');
-    const btnMenuLista = document.querySelector('.menu-item[data-filtro="minha-lista"]');
-
-    const ehVisitante = perfilAtual.nick.trim().toLowerCase() === 'visitante';
-
-    sidebarNick.textContent = perfilAtual.nick;
-    sidebarStatus.textContent = ehVisitante ? 'Clique para personalizar' : 'Editar perfil';
-    renderizarAvatarElemento(sidebarAvatar, perfilAtual);
-
-    if (ehVisitante && !avisoVisitanteDispensado) {
-        avisoVisitante.classList.remove('oculto');
-    } else {
-        avisoVisitante.classList.add('oculto');
-    }
-
-    const nomeLista = ehVisitante ? 'Minha Lista' : `Lista de ${perfilAtual.nick}`;
-    if (btnMenuLista) {
-        btnMenuLista.textContent = nomeLista;
-        if (filtroAtual === 'minha-lista') {
-            document.getElementById('titulo-pagina').textContent = nomeLista;
-        }
-    }
-}
-
-function atualizarPreviewModalPerfil() {
-    const previewAvatar = document.getElementById('preview-avatar');
-    renderizarAvatarElemento(previewAvatar, rascunhoPerfil);
-
-    document.querySelectorAll('.opcao-avatar').forEach(btn => {
-        const mesmoTipo = btn.dataset.tipo === rascunhoPerfil.avatarTipo;
-        const mesmoValor = btn.dataset.tipo === 'inicial' || btn.dataset.valor === rascunhoPerfil.avatarValor;
-        btn.classList.toggle('selecionado', mesmoTipo && mesmoValor);
-    });
-}
-
-function abrirModalPerfil() {
-    rascunhoPerfil = { ...perfilAtual };
-    const inputNick = document.getElementById('input-nick');
-    inputNick.value = rascunhoPerfil.nick === 'Visitante' ? '' : rascunhoPerfil.nick;
-
-    atualizarPreviewModalPerfil();
-    document.getElementById('modal-perfil').classList.remove('oculto');
-    inputNick.focus();
-}
-
-function fecharModalPerfil() {
-    document.getElementById('modal-perfil').classList.add('oculto');
-}
-
-async function salvarNovoPerfil(novoPerfil) {
-    perfilAtual = { ...novoPerfil };
-    localStorage.setItem('nexsteam_perfil', JSON.stringify(perfilAtual));
-
+// Rota do catálogo principal
+app.get('/api/filmes', async (req, res) => {
     try {
-        await fetch('/api/perfil', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(perfilAtual)
-        });
-    } catch {
-        // Mesmo offline ou com serverless dormindo, já está salvo no localStorage
-    }
-
-    aplicarPerfilNaInterface();
-    atualizarTela();
-    fecharModalPerfil();
-}
-
-function configurarModalPerfil() {
-    const modalPerfil = document.getElementById('modal-perfil');
-    const btnAbrir = document.getElementById('btn-abrir-perfil');
-    const btnAviso = document.getElementById('btn-aviso-personalizar');
-    const btnFecharAviso = document.getElementById('btn-fechar-aviso');
-    const btnFechar = document.getElementById('fechar-modal-perfil');
-    const inputNick = document.getElementById('input-nick');
-    const btnSalvar = document.getElementById('btn-salvar-perfil');
-    const btnResetar = document.getElementById('btn-resetar-visitante');
-
-    btnAbrir.addEventListener('click', abrirModalPerfil);
-    btnAviso.addEventListener('click', abrirModalPerfil);
-
-    btnFecharAviso.addEventListener('click', () => {
-        avisoVisitanteDispensado = true;
-        document.getElementById('aviso-visitante').classList.add('oculto');
-    });
-
-    btnFechar.addEventListener('click', fecharModalPerfil);
-    modalPerfil.addEventListener('click', (evento) => {
-        if (evento.target === modalPerfil) fecharModalPerfil();
-    });
-
-    inputNick.addEventListener('input', () => {
-        rascunhoPerfil.nick = inputNick.value.trim() || 'Visitante';
-        if (rascunhoPerfil.avatarTipo === 'inicial') {
-            atualizarPreviewModalPerfil();
+        if (cacheCatalogo) {
+            return res.json(cacheCatalogo);
         }
-    });
 
-    document.querySelectorAll('.opcao-avatar').forEach(botao => {
-        botao.addEventListener('click', () => {
-            rascunhoPerfil.avatarTipo = botao.dataset.tipo;
-            rascunhoPerfil.avatarValor = botao.dataset.valor;
-            atualizarPreviewModalPerfil();
+        const todosTitulosUnicos = [...new Set(Object.values(minhasSecoes).flat())];
+        const resultadosUnicos = await Promise.all(todosTitulosUnicos.map(buscarTitulo));
+        const mapaItens = new Map();
+
+        todosTitulosUnicos.forEach((titulo, index) => {
+            if (resultadosUnicos[index]) {
+                mapaItens.set(titulo, resultadosUnicos[index]);
+            }
         });
-    });
 
-    btnSalvar.addEventListener('click', () => {
-        const nickFinal = inputNick.value.trim() || 'Visitante';
-        const perfilFinal = {
-            nick: nickFinal,
-            avatarTipo: rascunhoPerfil.avatarTipo,
-            avatarValor: rascunhoPerfil.avatarTipo === 'inicial'
-                ? (nickFinal === 'Visitante' ? '?' : nickFinal.charAt(0).toUpperCase())
-                : rascunhoPerfil.avatarValor
-        };
-        salvarNovoPerfil(perfilFinal);
-    });
+        const catalogoPorSecao = Object.entries(minhasSecoes).map(([nomeSecao, titulos]) => ({
+            secao: nomeSecao,
+            itens: titulos.map(t => mapaItens.get(t)).filter(Boolean)
+        }));
 
-    btnResetar.addEventListener('click', () => {
-        avisoVisitanteDispensado = false;
-        localStorage.removeItem('nexsteam_perfil');
-        salvarNovoPerfil({
-            nick: 'Visitante',
-            avatarTipo: 'inicial',
-            avatarValor: '?'
-        });
-    });
-}
-
-function normalizarTexto(texto) {
-    return texto
-        .toLowerCase()
-        .normalize('NFD')
-        .replace(/[\u0300-\u036f]/g, '');
-}
-
-function escolherDestaque() {
-    const todosItens = todasAsSecoes.flatMap(s => s.itens);
-    const unicos = Array.from(new Map(todosItens.map(item => [item.id, item])).values());
-    const comTrailer = unicos.filter(item => item.trailerId);
-    const base = comTrailer.length > 0 ? comTrailer : unicos;
-
-    if (base.length > 0) { // Isso serve pra garantir que o item sorteado não seja o mesmo do destaque atual, se houver mais de um item disponível
-        let sorteado = base[Math.floor(Math.random() * base.length)]; 
-        if (base.length > 1 && itemDestaque && sorteado.id === itemDestaque.id) {
-            sorteado = base.find(item => item.id !== itemDestaque.id) || sorteado;
-        }
-        itemDestaque = sorteado; //SSOOOORRRRRRRRRRRRTEEIIIOOO
+        cacheCatalogo = catalogoPorSecao;
+        res.json(catalogoPorSecao);
+    } catch (erro) {
+        console.error('Erro na API:', erro);
+        res.status(500).json({ erro: 'Não foi possível carregar o catálogo' });
     }
-}
+});
 
-function atualizarBannerHero() {
-    const banner = document.getElementById('banner-hero');
+// Rotas do "banco de dados" Minha Lista
+app.get('/api/favoritos', (req, res) => {
+    res.json(lerFavoritos());
+});
 
-    if (filtroAtual !== 'todos' || termoBusca.trim() !== '' || !itemDestaque) {
-        banner.classList.add('oculto');
-        return;
+app.post('/api/favoritos', (req, res) => {
+    const novoItem = req.body;
+    const favoritos = lerFavoritos();
+
+    const jaExiste = favoritos.some(item => item.id === novoItem.id);
+    if (!jaExiste) {
+        favoritos.push(novoItem);
+        salvarFavoritos(favoritos);
     }
 
-    document.getElementById('hero-titulo').textContent = itemDestaque.titulo;
-    document.getElementById('hero-sinopse').textContent = itemDestaque.sinopse;
-    document.getElementById('hero-img').src = itemDestaque.imagem;
-    document.getElementById('hero-img').alt = itemDestaque.titulo;
+    res.json(favoritos);
+});
 
-    document.getElementById('hero-btn-trailer').onclick = () => abrirModal(itemDestaque);
+app.delete('/api/favoritos/:id', (req, res) => {
+    const idParaRemover = Number(req.params.id);
+    const favoritos = lerFavoritos().filter(item => item.id !== idParaRemover);
+    salvarFavoritos(favoritos);
+    res.json(favoritos);
+});
 
-    const btnLista = document.getElementById('hero-btn-lista');
-    const estaSalvo = minhaLista.some(fav => fav.id === itemDestaque.id);
-    btnLista.textContent = estaSalvo ? '✓ Na Lista' : '+ Minha Lista';
-    btnLista.classList.toggle('salvo', estaSalvo);
-    btnLista.onclick = () => alternarFavorito(itemDestaque);
+// Rotas do Perfil do Usuário (Visitante ou Personalizado)
+app.get('/api/perfil', (req, res) => {
+    res.json(lerPerfil());
+});
 
-    document.getElementById('hero-btn-trocar').onclick = () => {
-        escolherDestaque();
-        atualizarBannerHero();
+app.post('/api/perfil', (req, res) => {
+    const { nick, avatarTipo, avatarValor } = req.body;
+    const nickLimpo = (nick || '').trim().slice(0, 20) || 'Visitante';
+
+    const novoPerfil = {
+        nick: nickLimpo,
+        avatarTipo: avatarTipo || 'inicial',
+        avatarValor: avatarValor || (nickLimpo === 'Visitante' ? '?' : nickLimpo.charAt(0).toUpperCase())
     };
 
-    banner.classList.remove('oculto');
-}
+    salvarPerfil(novoPerfil);
+    res.json(novoPerfil);
+});
 
-function atualizarTela() {
-    atualizarBannerHero();
-
-    const buscaNormalizada = normalizarTexto(termoBusca.trim());
-    const ehVisitante = perfilAtual.nick.trim().toLowerCase() === 'visitante';
-    const tituloSecaoLista = ehVisitante ? 'Salvos na Minha Lista' : `Salvos na Lista de ${perfilAtual.nick}`;
-
-    if (buscaNormalizada !== '') {
-        const todosItens = todasAsSecoes.flatMap(s => s.itens);
-        const unicos = Array.from(new Map(todosItens.map(item => [item.id, item])).values());
-        const encontrados = unicos.filter(item =>
-            normalizarTexto(item.titulo).includes(buscaNormalizada)
-        );
-
-        renderizarSecoes([{
-            secao: `Resultados para "${termoBusca.trim()}" (${encontrados.length})`,
-            itens: encontrados
-        }], true);
-    } else if (filtroAtual === 'todos') {
-        renderizarSecoes(todasAsSecoes);
-    } else if (filtroAtual === 'minha-lista') {
-        renderizarSecoes([{ secao: tituloSecaoLista, itens: minhaLista }]);
-    } else {
-        const filtradas = todasAsSecoes.filter(s => s.secao === filtroAtual);
-        renderizarSecoes(filtradas);
-    }
-
-    if (itemModalAtual) {
-        atualizarBotaoModal();
-    }
-}
-
-function renderizarSecoes(listaSecoes, ehBusca = false) {
-    const container = document.getElementById('catalogo');
-    container.innerHTML = '';
-
-    listaSecoes.forEach(grupo => {
-        const secao = document.createElement('section');
-        secao.className = 'secao-categoria';
-
-        secao.innerHTML = `
-            <h2>${grupo.secao}</h2>
-            <div class="fileira-cards"></div>
-        `;
-
-        const fileira = secao.querySelector('.fileira-cards');
-
-        if (grupo.itens.length === 0) {
-            fileira.innerHTML = ehBusca
-                ? '<p style="color: #a3a3a3;">Nenhum título encontrado com esse nome.</p>'
-                : '<p style="color: #a3a3a3;">Nenhum título salvo ainda. Clica em "+ Minha Lista" em qualquer card!</p>';
-        } else {
-            grupo.itens.forEach(item => {
-                const estaSalvo = minhaLista.some(fav => fav.id === item.id);
-
-                const card = document.createElement('div');
-                card.className = 'card';
-
-                card.innerHTML = `
-                    <img src="${item.imagem}" alt="${item.titulo}">
-                    <div class="card-info">
-                        <h3>${item.titulo}</h3>
-                        <button class="btn-lista ${estaSalvo ? 'salvo' : ''}">
-                            ${estaSalvo ? '✓ Na Lista' : '+ Minha Lista'}
-                        </button>
-                    </div>
-                `;
-
-                const capaImg = card.querySelector('img');
-                capaImg.addEventListener('click', () => abrirModal(item));
-
-                const botaoLista = card.querySelector('.btn-lista');
-                botaoLista.addEventListener('click', () => alternarFavorito(item));
-
-                fileira.appendChild(card);
-            });
-        }
-
-        container.appendChild(secao);
-    });
-}
-
-function configurarBusca() {
-    const campoBusca = document.getElementById('campo-busca');
-    const btnLimpar = document.getElementById('btn-limpar-busca');
-
-    campoBusca.addEventListener('input', () => {
-        termoBusca = campoBusca.value;
-        btnLimpar.classList.toggle('oculto', termoBusca.trim() === '');
-        atualizarTela();
-    });
-
-    btnLimpar.addEventListener('click', () => {
-        campoBusca.value = '';
-        termoBusca = '';
-        btnLimpar.classList.add('oculto');
-        campoBusca.focus();
-        atualizarTela();
-    });
-}
-
-function abrirModal(item) {
-    itemModalAtual = item;
-    mostrandoTraducao = false;
-
-    const modal = document.getElementById('modal-detalhes');
-    const player = document.getElementById('modal-player');
-    const titulo = document.getElementById('modal-titulo');
-    const sinopse = document.getElementById('modal-sinopse');
-    const btnTraduzir = document.getElementById('modal-btn-traduzir');
-
-    titulo.textContent = item.titulo;
-    sinopse.textContent = item.sinopse || 'Sinopse indisponível no momento.';
-    btnTraduzir.textContent = 'Traduzir Sinopse';
-    btnTraduzir.disabled = false;
-
-    if (item.trailerId) {
-        player.innerHTML = `
-            <iframe 
-                src="https://www.youtube.com/embed/${item.trailerId}?autoplay=1" 
-                allow="autoplay; encrypted-media" 
-                allowfullscreen>
-            </iframe>
-        `;
-    } else {
-        const buscaYoutube = `https://www.youtube.com/results?search_query=${encodeURIComponent(item.titulo + ' trailer')}`;
-        player.innerHTML = `
-            <div style="text-align: center; padding: 20px;">
-                <p style="color: #a3a3a3; margin-bottom: 12px;">Trailer direto não cadastrado para este título.</p>
-                <a href="${buscaYoutube}" target="_blank" style="background: #e50914; color: #fff; padding: 10px 18px; border-radius: 6px; text-decoration: none; font-weight: bold;">
-                    Buscar Trailer no YouTube
-                </a>
-            </div>
-        `;
-    }
-
-    atualizarBotaoModal();
-    modal.classList.remove('oculto');
-}
-
-async function alternarTraducaoSinopse() {
-    if (!itemModalAtual) return;
-
-    const sinopseEl = document.getElementById('modal-sinopse');
-    const btnTraduzir = document.getElementById('modal-btn-traduzir');
-
-    if (mostrandoTraducao) {
-        sinopseEl.textContent = itemModalAtual.sinopse;
-        btnTraduzir.textContent = 'Traduzir Sinopse';
-        mostrandoTraducao = false;
-        return;
-    }
-
-    if (itemModalAtual.sinopsePt) {
-        sinopseEl.textContent = itemModalAtual.sinopsePt;
-        btnTraduzir.textContent = 'Ver Original (Inglês)';
-        mostrandoTraducao = true;
-        return;
-    }
-
-    btnTraduzir.textContent = 'Traduzindo...';
-    btnTraduzir.disabled = true;
-
+app.post('/api/traduzir', async (req, res) => { //tradutor de inglês pra português, usando a API MyMemory (pra traduzir as sinopses que a API do TVMaze retorna em inglês)
     try {
-        const resposta = await fetch('/api/traduzir', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ texto: itemModalAtual.sinopse })
-        });
+        const { texto } = req.body;
+        if (!texto) return res.status(400).json({ erro: 'Texto vazio' });
+
+        const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(texto.slice(0, 500))}&langpair=en|pt-BR`;
+        const resposta = await fetch(url);
         const dados = await resposta.json();
 
-        itemModalAtual.sinopsePt = dados.traducao;
-        sinopseEl.textContent = dados.traducao;
-        btnTraduzir.textContent = 'Ver Original (Inglês)';
-        mostrandoTraducao = true;
-    } catch {
-        btnTraduzir.textContent = 'Erro ao traduzir';
-    } finally {
-        btnTraduzir.disabled = false;
+        const textoTraduzido = dados.responseData?.translatedText || texto;
+        res.json({ traducao: textoTraduzido });
+    } catch (erro) {
+        console.error('Erro ao traduzir:', erro);
+        res.status(500).json({ erro: 'Falha na tradução' });
     }
-}
+});
 
-function fecharModal() {
-    const modal = document.getElementById('modal-detalhes');
-    const player = document.getElementById('modal-player');
-
-    modal.classList.add('oculto');
-    player.innerHTML = '';
-    itemModalAtual = null;
-}
-
-function atualizarBotaoModal() {
-    const btnModal = document.getElementById('modal-btn-lista');
-    const estaSalvo = minhaLista.some(fav => fav.id === itemModalAtual.id);
-
-    btnModal.textContent = estaSalvo ? '✓ Na Lista' : '+ Minha Lista';
-    btnModal.classList.toggle('salvo', estaSalvo);
-}
-
-function configurarModal() {
-    const modal = document.getElementById('modal-detalhes');
-    const btnFechar = document.getElementById('fechar-modal');
-    const btnModalLista = document.getElementById('modal-btn-lista');
-    const btnTraduzir = document.getElementById('modal-btn-traduzir');
-
-    btnFechar.addEventListener('click', fecharModal);
-
-    modal.addEventListener('click', (evento) => {
-        if (evento.target === modal) fecharModal();
-    });
-
-    document.addEventListener('keydown', (evento) => {
-        if (evento.key === 'Escape') {
-            if (!modal.classList.contains('oculto')) fecharModal();
-            const modalPerfil = document.getElementById('modal-perfil');
-            if (!modalPerfil.classList.contains('oculto')) fecharModalPerfil();
-        }
-    });
-
-    btnModalLista.addEventListener('click', () => {
-        if (itemModalAtual) {
-            alternarFavorito(itemModalAtual);
-        }
-    });
-
-    btnTraduzir.addEventListener('click', alternarTraducaoSinopse);
-}
-
-async function alternarFavorito(item) {
-    const estaSalvo = minhaLista.some(fav => fav.id === item.id);
-
-    if (estaSalvo) {
-        const res = await fetch(`/api/favoritos/${item.id}`, { method: 'DELETE' });
-        minhaLista = await res.json();
-    } else {
-        const res = await fetch('/api/favoritos', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(item)
-        });
-        minhaLista = await res.json();
-    }
-
-    atualizarTela();
-}
-
-function configurarMenuSidebar() {
-    const botoesMenu = document.querySelectorAll('.menu-item');
-    const tituloPagina = document.getElementById('titulo-pagina');
-    const campoBusca = document.getElementById('campo-busca');
-    const btnLimpar = document.getElementById('btn-limpar-busca');
-
-    botoesMenu.forEach(botao => {
-        botao.addEventListener('click', () => {
-            botoesMenu.forEach(b => b.classList.remove('ativo'));
-            botao.classList.add('ativo');
-
-            filtroAtual = botao.dataset.filtro;
-            tituloPagina.textContent = botao.textContent;
-
-            campoBusca.value = '';
-            termoBusca = '';
-            btnLimpar.classList.add('oculto');
-
-            atualizarTela();
-        });
+if (!process.env.VERCEL) {
+    const PORT = process.env.PORT || 3000;
+    app.listen(PORT, () => {
+        console.log(`BOOOOOOOOOORAA, TÁ RODANDO! Servidor online em http://localhost:${PORT}`);
     });
 }
 
-carregarCatalogo();
+module.exports = app;
