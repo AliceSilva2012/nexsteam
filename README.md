@@ -1,65 +1,45 @@
-# NexSteam 🎬🍿
+# Spotify Web 🎵🎧
 
-<img width="1440" height="900" alt="image" src="https://github.com/user-attachments/assets/64ae8129-3c39-4dc9-9134-3fef971275ce" />
+<img width="1440" height="900" alt="image" src="https://github.com/user-attachments/assets/46cab77c-90d6-4ba2-9923-d50835a2e502" />
 
-![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
-![Express.js](https://img.shields.io/badge/Express.js-000000?style=for-the-badge&logo=express&logoColor=white)
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
 ![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
-![Wikipedia API](https://img.shields.io/badge/Wikipedia%20API-000000?style=for-the-badge&logo=wikipedia&logoColor=white)
-![TVMaze API](https://img.shields.io/badge/TVMaze%20API-3C948B?style=for-the-badge&logo=tvtime&logoColor=white)
-![MyMemory API](https://img.shields.io/badge/MyMemory%20API-4285F4?style=for-the-badge&logo=googletranslate&logoColor=white)
-![YouTube Embed](https://img.shields.io/badge/YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white)
+![iTunes API](https://img.shields.io/badge/iTunes_API-FC3C44?style=for-the-badge&logo=apple-music&logoColor=white)
+![Iconify](https://img.shields.io/badge/Iconify-1769AA?style=for-the-badge&logo=iconify&logoColor=white)
 ![Google Gemini](https://img.shields.io/badge/Google%20Gemini%20Pro-8E75B2?style=for-the-badge&logo=googlegemini&logoColor=white)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Acessar_Player-1DB954?style=for-the-badge&logo=spotify&logoColor=white)](https://spotify-kappa-peach.vercel.app/)
 
-> Uma plataforma de streaming full-stack desenvolvida com **Node.js** e **Express.js**, integrando múltiplas APIs externas para montagem de catálogo dinâmico, player de trailers em modais, tradução de sinopses sob demanda, perfil personalizável, modo visitante e persistência de favoritos em JSON (`+ Minha lista`).
+> Uma recriação interativa e moderna da interface do Spotify desenvolvida em **JavaScript Vanilla**, integrando a **API do iTunes** para busca dinâmica em tempo real, player nos cards com pause e retomada, biblioteca de playlists, músicas curtidas e perfil customizável com persistência via `localStorage`.
 
 ---
 
 ## 💻 Sobre o Projeto
 
-O projeto **NexSteam** (`nexsteam`) foi desenvolvido para praticar arquitetura full-stack, consumo assíncrono de APIs REST e manipulação de arquivos no back-end sem depender de bancos de dados externos.
+O projeto **Spotify Web** (`spotify`) foi desenvolvido para praticar manipulação avançada do DOM, consumo assíncrono de APIs REST, controle de mídia nativo no navegador e persistência de estado no cliente sem depender de back-end ou bancos de dados externos.
 
-A aplicação reúne filmes, séries, desenhos, animes e animações em uma só interface inspirada em serviços de streaming modernos, combinando dados obtidos em tempo real da **Wikipedia REST API** e da **TVMaze API** com cache em memória no servidor, perfil local personalizável sem necessidade de cadastro, além de um sistema de **Minha Lista** salvo diretamente em disco (`favoritos.json`) por meio do módulo nativo `fs` do Node.js.
+A aplicação recria a experiência visual e funcional do player oficial do Spotify, combinando faixas locais curadas, artistas populares e buscas em tempo real na **iTunes Search API** com capas em alta resolução (`600x600`), prévias de áudio de 30 segundos, gerenciamento de favoritos (**Músicas Curtidas**), criação de playlists personalizadas e perfil customizável em modo convidado salvo no `localStorage`.
 
 ---
 
 ## ⚙️ Funcionalidades
 
-- **Catálogo Dinâmico Multi-API:** Busca paralela (`Promise.all`) na **Wikipedia REST API** (para filmes) e na **TVMaze API** (para séries e animes), com tradução personalizada de títulos e cache em memória (`cacheCatalogo`) para carregamento instantâneo.
-- **Banner Hero Dinâmico:** Destaque sorteado aleatoriamente no topo da página inicial com ações rápidas para assistir ao trailer, salvar na lista ou sortear outro título.
-- **Modal de Detalhes + Player do YouTube:** Janela interativa exibindo a sinopse completa e o trailer oficial embutido via `iframe` (com fallback automático para busca no YouTube).
-- **Tradução de Sinopse Sob Demanda:** Rota dedicada (`POST /api/traduzir`) integrada à **MyMemory Translation API** para traduzir sinopses para português sob demanda e alternar com o texto original em inglês.
-- **Persistência da Minha Lista (CRUD em JSON):** Leitura, adição e remoção de favoritos (`GET`, `POST` e `DELETE /api/favoritos`) gravados localmente em `favoritos.json` via `fs`.
-- **Busca em Tempo Real e Filtros:** Pesquisa instantânea ignorando maiúsculas, minúsculas e acentos (`normalize('NFD')`), integrada à navegação lateral por categorias.
-- **Perfil Personalizável sem Login (Modo Convidado):** A aplicação abre diretamente em modo convidado para acesso imediato ao catálogo e à `+ Minha Lista` sem exigir cadastro, e-mail ou senha, exibindo um aviso discreto para personalizar o perfil.
-- **Avatar por Emoji & Nickname Local:** Modal de edição de perfil permitindo escolher um nickname personalizado e selecionar entre avatares pré-definidos em **emoji** (evitando envio de imagens externas ou inadequadas), com estado salvo localmente no navegador (`localStorage`).
+- **Player Interativo nos Cards (Play, Pause e Retomada):** Reprodução de prévias de áudio de 30 segundos com ícones vetoriais dinâmicos (`mdi:play` / `mdi:pause`), borda de destaque na faixa ativa, barra inferior sincronizada com o status da música e continuação exata do segundo onde o áudio foi pausado.
+- **Músicas Curtidas & Biblioteca de Playlists:** Botão de coração (`❤️`) em cada card para favoritar ou remover faixas, contador dinâmico na sidebar e no cabeçalho mobile, criação de playlists personalizadas via modal e visualização dedicada com banner estilo Spotify.
+- **Busca Dinâmica em Tempo Real & Filtro por Artista:** Pesquisa direta na **iTunes Search API** com *debounce* de `500ms` para otimizar requisições durante a digitação, além de busca automática ao clicar nos cards de artistas populares.
+- **Carrossel Horizontal (Eixo X) & Design Responsivo:** Fileiras horizontais com rolagem suavizada (`::-webkit-scrollbar`) e adaptação completa para desktop, tablets e smartphones.
+- **Perfil Personalizável sem Login (Modo Convidado):** A aplicação inicia diretamente em modo convidado para acesso imediato ao player e às playlists sem exigir cadastro, e-mail ou senha.
+- **Avatar por Emoji & Nickname Local:** Modal interativo no cabeçalho permitindo definir um nome de exibição personalizado e escolher entre 12 avatares em **emoji** (evitando envio de imagens externas ou inadequadas), salvando tudo localmente via `localStorage`.
 
 ---
 
 ## 🏗️ Arquitetura
 
-O projeto utiliza uma arquitetura dividida em duas camadas principais:
+Por ser uma aplicação estática hospedada no **GitHub Pages**, toda a arquitetura opera diretamente no navegador em camadas bem definidas:
 
-- **Front-end (`public/`):** responsável pela renderização dinâmica dos cards, banner hero, modal de detalhes, busca em tempo real, gerenciamento do perfil convidado (`localStorage`) e comunicação assíncrona com o back-end via Fetch API.
-- **Back-end (`server.js`):** responsável por servir os arquivos estáticos, orquestrar as chamadas às APIs externas, gerenciar o cache do catálogo, traduzir sinopses e persistir os favoritos em `favoritos.json`.
-
----
-
-## 🔌 Endpoints da API REST
-
-O servidor Express expõe rotas dedicadas para abastecer o catálogo, gerenciar a persistência de favoritos e traduzir sinopses sob demanda:
-
-| Método | Rota | Descrição | Corpo / Retorno |
-| :--- | :--- | :--- | :--- |
-| `GET` | `/api/filmes` | Busca títulos na Wikipedia e TVMaze (com cache em memória) e retorna as seções organizadas. | `JSON` (Array de seções e itens) |
-| `GET` | `/api/favoritos` | Lê e retorna todos os títulos salvos em `favoritos.json`. | `JSON` (Array de favoritos) |
-| `POST` | `/api/favoritos` | Adiciona um novo título à `Minha Lista` e grava no disco via `fs`. | Body: `{ id, titulo, imagem, ... }` |
-| `DELETE` | `/api/favoritos/:id` | Remove um título específico pelo `id` e atualiza o `favoritos.json`. | Params: `id` numérico |
-| `POST` | `/api/traduzir` | Envia a sinopse em inglês para a MyMemory API e devolve a tradução em `pt-BR`. | Body: `{ texto }` → `{ traducao }` |
+- **Interface & Estrutura (`index.html` e `styles.css`):** organiza o cabeçalho fixo com barra de busca e pílula de perfil, a sidebar retrátil da biblioteca (`Sua Biblioteca`), os grids principais, os modais interativos e o banner inferior de status de reprodução.
+- **Lógica & Estado (`scripts.js`):** gerencia a instância global de áudio (`new Audio()`), sincroniza os estados visuais dos cards (`is-playing` / `is-paused`), consome a API do iTunes via `fetch` (`async/await`) e persiste perfil, curtidas e playlists na **Web Storage API** (`localStorage`).
 
 ---
 
@@ -67,141 +47,99 @@ O servidor Express expõe rotas dedicadas para abastecer o catálogo, gerenciar 
 
 ```mermaid
 flowchart LR
-    A[🎬 Usuário / Navegador] -->|Fetch API| B[💻 Front-End]
-    B <-->|Perfil & Avatar Emoji| I[(🗂️ localStorage)]
-    B -->|GET /api/filmes| C[⚙️ Servidor Express]
-    C -->|Hit| D[(⚡ Cache em Memória)]
-    C -->|Miss / Filmes| E[🌐 Wikipedia REST API]
-    C -->|Miss / Séries e Animes| F[📺 TVMaze API]
-    E & F --> D
-    B -->|POST / DELETE /api/favoritos| C
-    C <-->|Leitura / Escrita fs| G[(💾 favoritos.json)]
-    B -->|POST /api/traduzir| C
-    C -->|en -> pt-BR| H[🌍 MyMemory API]
+    A[🎧 Usuário / Navegador] -->|Interação UI| B[💻 Front-End Vanilla JS]
+    B <-->|Perfil, Curtidas & Playlists| C[(🗂️ localStorage)]
+    B -->|Busca & Áudio 30s| D[iTunes Search API]
+    D -->|Capas 600x600 & previewUrl| B
+    B -->|Play / Pause / Resume| E[🔊 HTML5 Audio API]
+    B -->|Ícones Vetoriais| F[🎨 Iconify CDN]
 ```
 
 ---
 
 ## 📸 Demonstração das Funcionalidades
 
-### 1. Catálogo Dinâmico & Banner Hero
-A tela inicial sorteia automaticamente um título com trailer oficial para o destaque principal (**Banner Hero**) e organiza filmes, séries e animes em fileiras horizontais consumidas da **Wikipedia REST API** e **TVMaze API**.
+### 1. Tela Inicial, Carrossel Horizontal & Player nos Cards
+A página principal exibe **Músicas em alta** em carrossel horizontal e **Artistas populares**. Ao passar o mouse ou clicar em qualquer card, o botão verde do Spotify inicia a prévia de 30 segundos e alterna entre **Play** e **Pause**, retomando exatamente de onde parou.
 
-<img width="1208" height="399" alt="image" src="https://github.com/user-attachments/assets/81c7f760-9cc8-431c-b035-18f5c1822e5c" />
+<img width="1440" height="900" alt="image" src="https://github.com/user-attachments/assets/87d2fc26-9a37-4ace-be34-213ca83f4af4" />
 
-### 2. Modal de Detalhes, Trailer & Tradução Sob Demanda
-Ao clicar na capa de qualquer card, um modal interativo exibe o player oficial do **YouTube** (`iframe`) e a sinopse completa. O botão **Traduzir Sinopse** consulta a rota `POST /api/traduzir` (integrada à **MyMemory API**) e faz cache da tradução na sessão para alternar instantaneamente entre inglês e português.
+### 2. Músicas Curtidas & Biblioteca de Playlists
+Ao clicar no coração (`🤍` → `❤️`) em qualquer card local ou pesquisado, a faixa é salva instantaneamente na playlist **Músicas Curtidas**  na barra lateral esquerda (ou no contador rápido no celular), abrindo uma visão dedicada com banner e grade de faixas salvas.
 
-<img width="791" height="743" alt="image" src="https://github.com/user-attachments/assets/ddf9a16f-f700-4bd4-a1e0-f4445a16a16d" />
+<img width="1440" height="900" alt="image" src="https://github.com/user-attachments/assets/b088f886-2b42-4936-a07a-f3bb653ad394" />
 
-### 3. Persistência da `+ Minha Lista` (CRUD em JSON)
-O usuário pode adicionar ou remover títulos diretamente pelos cards, pelo Banner Hero ou por dentro do Modal. Cada alteração dispara `POST /api/favoritos` ou `DELETE /api/favoritos/:id`, sincronizando o estado visual (`+ Minha Lista` ↔ `✓ Na Lista`) e gravando os dados no arquivo local `favoritos.json` via módulo `fs`.
+### 3. Perfil Personalizável & Modo Visitante (Avatares em Emoji)
+No canto superior direito, o usuário pode abrir o modal **Personalizar Perfil** para alterar seu nome de exibição e escolher seu avatar em **emoji**, mantendo todas as preferências salvas no navegador mesmo após recarregar a página.
 
 > [!IMPORTANT]
-> **Demonstração (Vercel):** Os itens adicionados à lista são temporários, pois a hospedagem serverless não permite gravação permanente em arquivos JSON (diferente de executar o projeto localmente, que funciona sem limitações). 
+> **Demonstração (Vercel / GitHub Pages):** As músicas curtidas, playlists criadas e preferências de perfil são armazenadas localmente no navegador via `localStorage` (sem banco de dados em nuvem). Por isso, os itens salvos ficam disponíveis apenas no dispositivo e navegador atual.
 
-<img width="1440" height="650" alt="image" src="https://github.com/user-attachments/assets/0c8d1fd8-24fe-4a69-9b7f-9e8f5608220d" />
-
-### 4. Busca Instantânea & Filtros por Categoria
-A barra de pesquisa no topo filtra todo o catálogo em tempo real enquanto o usuário digita, ignorando maiúsculas e acentos (`normalize('NFD')`), enquanto o menu lateral permite alternar entre **Início**, **Minha Lista**, **Animes**, **Filmes** e **Séries**.
-
-<img width="1440" height="647" alt="image" src="https://github.com/user-attachments/assets/9a00419a-9e5b-4717-8e7b-d0fef4b132be" />
-
-### 5. Perfil Personalizável & Modo Visitante (Avatares em Emoji)
-Para manter a experiência leve e segura sem necessidade de criar conta ou senha, o **NexSteam** inicia automaticamente como **Visitante** com um aviso interativo no topo. Ao clicar no perfil, o usuário pode definir seu **nickname** e escolher um **avatar em emoji**, mantendo o acesso completo à **Minha Lista** mesmo sem configurar um perfil.
-
-<img width="1439" height="518" alt="image" src="https://github.com/user-attachments/assets/40082b8a-81d4-4bcb-840e-40f3d443d097" />
+<img width="1440" height="429" alt="image" src="https://github.com/user-attachments/assets/eb7d0b50-4d70-4701-82b8-dced68913eeb" />
 
 ---
 
 ## 🛠️ Tecnologias Utilizadas
 
-- **Node.js & Express.js:** Servidor HTTP, criação de rotas REST (`GET`, `POST`, `DELETE`), middlewares (`express.json` e `express.static`) e módulos nativos (`fs` e `path`).
 - **JavaScript (ES6+):**
-  - Requisições assíncronas com `fetch`, `async/await` e `Promise.all`.
-  - Estruturas `Set` e `Map` para deduplicação e indexação rápida do catálogo.
-  - Normalização de strings com Regex (`normalize('NFD')`) para busca sem acentos.
-  - Manipulação dinâmica do DOM e controle de estado da interface.
-  - Persistência de preferências de perfil no cliente via **Web Storage API** (`localStorage`).
-- **HTML5 & CSS3:** Layout responsivo com Flexbox, degradês lineares (`linear-gradient`), animações (`@keyframes`) e tema escuro.
-- **APIs Externas:** Wikipedia REST API, TVMaze API e MyMemory Translation API.
-- **Git & GitHub:** Versionamento de código e organização do repositório.
+  - Requisições assíncronas com `fetch`, `async/await` e codificação de parâmetros com `encodeURIComponent`.
+  - Controle completo de reprodução de mídia com a API nativa `Audio()` (`play`, `pause`, `ended`).
+  - Otimização de eventos de digitação com *debounce* (`setTimeout` / `clearTimeout`).
+  - Persistência de preferências, favoritos e playlists no navegador via **Web Storage API** (`localStorage`).
+- **HTML5 & CSS3:** Estrutura semântica, Flexbox, CSS Grid, gradientes lineares, modais sobrepostos e *media queries* responsivas.
+- **API do iTunes & Iconify:** Consumo de metadados musicais, capas em alta resolução e ícones vetoriais modernos.
+- **Git & GitHub Pages:** Versionamento de código e publicação contínua da aplicação.
 
 ---
 
 ## 🌎 Teste meu projeto no seu navegador!
 
-- **🔗 NexSteam:** [VEJA ESTE PROJETO NO SEU NAVEGADOR!](https://nexsteam.vercel.app)
+- **🔗 Spotify Web:** [VEJA ESTE PROJETO NO SEU NAVEGADOR!](https://spotify-kappa-peach.vercel.app)
 
 ---
-
 
 ## 🚀 Como Executar o Projeto Localmente
 
 Caso queira clonar o projeto e rodar o código diretamente na sua máquina, siga os passos abaixo:
 
 ### Pré-requisitos
-- [Node.js](https://nodejs.org/) instalado (versão 18.x ou superior recomendada).
+- Um navegador web atualizado (Google Chrome, Microsoft Edge, Safari, Firefox, etc.).
+- Extensão **Live Server** no VS Code (opcional, mas recomendada).
 - [Git](https://git-scm.com) instalado na máquina.
-- Um editor de código como o [VS Code](https://code.visualstudio.com/).
 
 ### ☕ Passo a Passo
 
 1. **Clone este repositório:**
    ```bash
-   git clone https://github.com/AliceSilva2012/nexsteam.git
+   git clone https://github.com/AliceSilva2012/spotify.git
    ```
 
 2. **Acesse a pasta do projeto:**
    ```bash
-   cd nexsteam
+   cd spotify
    ```
 
-3. **Instale as dependências (Express):**
-   ```bash
-   npm install
-   ```
-
-4. **Execute o servidor: (Back-end)**
-   ```bash
-   node server.js
-   ````
-
-5. **Acesse no navegador:**
-   O link HTTP abaixo serve apenas de exemplo, o link real será dado no terminal do seu editor de código:
-   ```text
-   http://localhost:3000
-   ```
+3. **Execute a aplicação:**
+   - Abra o arquivo `index.html` diretamente no seu navegador OU
+   - No VS Code, clique com o botão direito no `index.html` e selecione **Open with Live Server**.
 
 ---
 
 ## 🤝 Desenvolvimento & Mentoria com IA
 
-Este projeto foi desenvolvido com o auxílio do **Google Gemini Pro**, atuando como tutor técnico e *pair programmer* durante a construção da arquitetura full-stack, integração das APIs REST, depuração de código e configuração de deploy serverless na Vercel.
+Este projeto foi desenvolvido com o auxílio do **Google Gemini Pro**, atuando como tutor técnico e *pair programmer* durante a implementação dos controles de áudio, persistência de playlists e perfil no `localStorage`, refatoração de código e responsividade.
 
 ---
 
 ## 📁 Estrutura de Arquivos
 
 ```text
-nexsteam/
-├── public/
-│   ├── index.html
-│   ├── style.css
-│   └── script.js
-├── favoritos.json   # É gerado quando adiciona alguma coisa na sua lista, não precisa criar o arquivo na raiz do projeto. 
-├── LICENSE
-├── package.json
-├── package-lock.json
-├── perfil.json      # É gerado quando cria sua própria conta, não precisa criar o arquivo na raiz do projeto. 
+spotify/
+├── img/             # Capas locais de álbuns e fotos dos artistas
+   └── example.png.  # Exemplo de png dentro da pasta de imagens
+├── .gitignore
+├── index.html       # Estrutura semântica, barra superior, sidebar e modais
 ├── README.md
-├── server.js
-├── vercel.json
-└── .gitignore
+├── scripts.js       # Lógica do player, busca na iTunes API, curtidas e perfil
+└── styles.css       # Estilização responsiva, tema escuro e animações
 ```
-
----
-
-## 📝 Licença
-
-Este projeto está sob a licença **MIT**. Veja o arquivo [LICENSE](LICENSE) para mais detalhes.
