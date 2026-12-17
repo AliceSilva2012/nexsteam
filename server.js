@@ -154,7 +154,7 @@ const titulosExibicao = {
     'Hotel Transylvania 2': 'Hotel Transilvânia 2',
     'Hotel Transylvania 3: Summer Vacation': 'Hotel Transilvânia 3: Férias Monstruosas',
     'Hotel Transylvania: Transformania': 'Hotel Transilvânia: Transformonstrão',
-    'Sugar Rush': 'Esquadrão de Confeiteiros',
+    'Bake Squad': 'Esquadrão de Confeiteiros',
     'The Powerpuff Girls': 'As Meninas Superpoderosas',
     'Dragon Ball': 'Dragon Ball (Clássico)',
     'Dragon Ball Z': 'Dragon Ball Z',
@@ -175,9 +175,7 @@ const titulosExibicao = {
     'Everybody Hates Chris': 'Todo Mundo Odeia o Chris'
 };
 
-// Cola aqui o link inteiro do YouTube (ou só o ID de 11 letras) de cada título; o que ficar vazio '' mostra o botão de buscar no YouTube dentro do modal
 const trailersYoutube = {
-    // --- FILMES ---
     'Sing (2016 American film)': 'IMvAtnq4q28',
     'The Fantastic Four: First Steps': 'CcSIvhDlYWw',
     'Spider-Man: Brand New Day': 'PlulyWs1kS4',
@@ -229,7 +227,7 @@ const trailersYoutube = {
     'The Chosen': '2Y9Wc_waDNs',
     'Hawkeye': 'C-Wi9qu--0k',
     'Ms. Marvel': '9fhKtle7Ivg',
-    'Sugar Rush': 'm18b2l5F4JI',
+    'Bake Squad': 'm18b2l5F4JI',
     'Moon Knight': 'DFa0evfX96s',
     'Bake Off Brasil: Mão na Massa': 'e1jOJ6HMnkk',
     'Sam & Cat': 'GZV0UPijpWs',
@@ -242,7 +240,7 @@ const trailersYoutube = {
     'Spy x Family': '0CJr6AfE2rY',
     'Spy × Family Code: White': 'w-cBwyKiwoo',
     'Haikyu!!': 'FCGlYoG2Ew0',
-    'Pokémon': 'nS0ico6na_U',
+    'Pokémon': 'lspCkLokkOg',
     'Frieren: Beyond Journey\'s End': 'eXjbk-4ljgc',
     'My Hero Academia': 'kUtQw_r7oFY',
 
@@ -310,7 +308,7 @@ const minhasSecoes = {
         'The Chosen',
         'Hawkeye',
         'Ms. Marvel',
-        'Sugar Rush',
+        'Bake Squad',
         'Moon Knight',
         'Bake Off Brasil: Mão na Massa',
         'Sam & Cat',
