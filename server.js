@@ -176,7 +176,7 @@ const titulosExibicao = {
 };
 
 const trailersYoutube = {
-    'Sing (2016 American film)': 'IMvAtnq4q28',
+    'Sing (2016 American film)': 'F1zyebZx22g',
     'The Fantastic Four: First Steps': 'CcSIvhDlYWw',
     'Spider-Man: Brand New Day': 'PlulyWs1kS4',
     'Spider-Man: Homecoming': 'ntE5Jmsol70',
