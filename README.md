@@ -49,20 +49,6 @@ O projeto utiliza uma arquitetura dividida em duas camadas principais:
 
 ---
 
-## 🔌 Endpoints da API REST
-
-O servidor Express expõe rotas dedicadas para abastecer o catálogo, gerenciar a persistência de favoritos e traduzir sinopses sob demanda:
-
-| Método | Rota | Descrição | Corpo / Retorno |
-| :--- | :--- | :--- | :--- |
-| `GET` | `/api/filmes` | Busca títulos na Wikipedia e TVMaze (com cache em memória) e retorna as seções organizadas. | `JSON` (Array de seções e itens) |
-| `GET` | `/api/favoritos` | Lê e retorna todos os títulos salvos em `favoritos.json`. | `JSON` (Array de favoritos) |
-| `POST` | `/api/favoritos` | Adiciona um novo título à `Minha Lista` e grava no disco via `fs`. | Body: `{ id, titulo, imagem, ... }` |
-| `DELETE` | `/api/favoritos/:id` | Remove um título específico pelo `id` e atualiza o `favoritos.json`. | Params: `id` numérico |
-| `POST` | `/api/traduzir` | Envia a sinopse em inglês para a MyMemory API e devolve a tradução em `pt-BR`. | Body: `{ texto }` → `{ traducao }` |
-
----
-
 ## 🧠 Fluxo da Arquitetura
 
 ```mermaid
@@ -79,6 +65,20 @@ flowchart LR
     B -->|POST /api/traduzir| C
     C -->|en -> pt-BR| H[🌍 MyMemory API]
 ```
+
+---
+
+## 🔌 Endpoints da API REST
+
+O servidor Express expõe rotas dedicadas para abastecer o catálogo, gerenciar a persistência de favoritos e traduzir sinopses sob demanda:
+
+| Método | Rota | Descrição | Corpo / Retorno |
+| :--- | :--- | :--- | :--- |
+| `GET` | `/api/filmes` | Busca títulos na Wikipedia e TVMaze (com cache em memória) e retorna as seções organizadas. | `JSON` (Array de seções e itens) |
+| `GET` | `/api/favoritos` | Lê e retorna todos os títulos salvos em `favoritos.json`. | `JSON` (Array de favoritos) |
+| `POST` | `/api/favoritos` | Adiciona um novo título à `Minha Lista` e grava no disco via `fs`. | Body: `{ id, titulo, imagem, ... }` |
+| `DELETE` | `/api/favoritos/:id` | Remove um título específico pelo `id` e atualiza o `favoritos.json`. | Params: `id` numérico |
+| `POST` | `/api/traduzir` | Envia a sinopse em inglês para a MyMemory API e devolve a tradução em `pt-BR`. | Body: `{ texto }` → `{ traducao }` |
 
 ---
 
@@ -165,7 +165,7 @@ Caso queira clonar o projeto e rodar o código diretamente na sua máquina, siga
 4. **Execute o servidor: (Back-end)**
    ```bash
    node server.js
-   ````
+   ```
 
 5. **Acesse no navegador:**
    O link HTTP abaixo serve apenas de exemplo, o link real será dado no terminal do seu editor de código:
