@@ -114,21 +114,6 @@ Para manter a experiência leve e segura sem necessidade de criar conta ou senha
 
 ---
 
-## 🛠️ Tecnologias Utilizadas
-
-- **Node.js & Express.js:** Servidor HTTP, criação de rotas REST (`GET`, `POST`, `DELETE`), middlewares (`express.json` e `express.static`) e módulos nativos (`fs` e `path`).
-- **JavaScript (ES6+):**
-  - Requisições assíncronas com `fetch`, `async/await` e `Promise.all`.
-  - Estruturas `Set` e `Map` para deduplicação e indexação rápida do catálogo.
-  - Normalização de strings com Regex (`normalize('NFD')`) para busca sem acentos.
-  - Manipulação dinâmica do DOM e controle de estado da interface.
-  - Persistência de preferências de perfil no cliente via **Web Storage API** (`localStorage`).
-- **HTML5 & CSS3:** Layout responsivo com Flexbox, degradês lineares (`linear-gradient`), animações (`@keyframes`) e tema escuro.
-- **APIs Externas:** Wikipedia REST API, TVMaze API e MyMemory Translation API.
-- **Git & GitHub:** Versionamento de código e organização do repositório.
-
----
-
 ## 🌎 Teste meu projeto no seu navegador!
 
 - **🔗 NexSteam:** [VEJA ESTE PROJETO NO SEU NAVEGADOR!](https://nexsteam.vercel.app)
@@ -174,6 +159,19 @@ Caso queira clonar o projeto e rodar o código diretamente na sua máquina, siga
    ```
 
 ---
+
+## 🛠️ Tecnologias Utilizadas
+
+- **Node.js & Express.js:** Servidor HTTP, criação de rotas REST (`GET`, `POST`, `DELETE`), middlewares (`express.json` e `express.static`) e módulos nativos (`fs` e `path`).
+- **JavaScript (ES6+):**
+  - Requisições assíncronas com `fetch`, `async/await` e `Promise.all`.
+  - Estruturas `Set` e `Map` para deduplicação e indexação rápida do catálogo.
+  - Normalização de strings com Regex (`normalize('NFD')`) para busca sem acentos.
+  - Manipulação dinâmica do DOM e controle de estado da interface.
+  - Persistência de preferências de perfil no cliente via **Web Storage API** (`localStorage`).
+- **HTML5 & CSS3:** Layout responsivo com Flexbox, degradês lineares (`linear-gradient`), animações (`@keyframes`) e tema escuro.
+- **APIs Externas:** Wikipedia REST API, TVMaze API e MyMemory Translation API.
+- **Git & GitHub:** Versionamento de código e organização do repositório.
 
 ## 🤝 Desenvolvimento & Mentoria com IA
 
