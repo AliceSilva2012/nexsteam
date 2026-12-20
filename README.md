@@ -202,3 +202,9 @@ nexsteam/
 ## 📝 Licença
 
 Este projeto está sob a licença **MIT**. Veja o arquivo [LICENSE](LICENSE) para mais detalhes.
+
+---
+
+<div align="center">
+  <p>Gostou? Deixa uma estrela no repositório! ⭐️</p>
+</div>
