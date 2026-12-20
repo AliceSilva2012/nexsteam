@@ -168,7 +168,7 @@ Caso queira clonar o projeto e rodar o código diretamente na sua máquina, siga
    ```
 
 5. **Acesse no navegador:**
-   O link HTTP abaixo serve apenas de exemplo, o link real será dado no terminal do seu editor de código:
+   O link HTTP abaixo serve apenas de exemplo (ou copie o link dado no terminal do seu editor de código):
    ```text
    http://localhost:3000
    ```
@@ -193,7 +193,6 @@ nexsteam/
 ├── LICENSE
 ├── package.json
 ├── package-lock.json
-├── perfil.json      # É gerado quando cria sua própria conta, não precisa criar o arquivo na raiz do projeto. 
 ├── README.md
 ├── server.js
 ├── vercel.json
