@@ -92,7 +92,7 @@ A tela inicial sorteia automaticamente um título com trailer oficial para o des
 ### 2. Modal de Detalhes, Trailer & Tradução Sob Demanda
 Ao clicar na capa de qualquer card, um modal interativo exibe o player oficial do **YouTube** (`iframe`) e a sinopse completa. O botão **Traduzir Sinopse** consulta a rota `POST /api/traduzir` (integrada à **MyMemory API**) e faz cache da tradução na sessão para alternar instantaneamente entre inglês e português.
 
-<img width="791" height="743" alt="image" src="https://github.com/user-attachments/assets/ddf9a16f-f700-4bd4-a1e0-f4445a16a16d" />
+<img width="1439" height="768" alt="image" src="https://github.com/user-attachments/assets/ac81d228-b813-4164-ac50-dd5327312e74" />
 
 ### 3. Persistência da `+ Minha Lista` (CRUD em JSON)
 O usuário pode adicionar ou remover títulos diretamente pelos cards, pelo Banner Hero ou por dentro do Modal. Cada alteração dispara `POST /api/favoritos` ou `DELETE /api/favoritos/:id`, sincronizando o estado visual (`+ Minha Lista` ↔ `✓ Na Lista`) e gravando os dados no arquivo local `favoritos.json` via módulo `fs`.
@@ -105,7 +105,7 @@ O usuário pode adicionar ou remover títulos diretamente pelos cards, pelo Bann
 ### 4. Busca Instantânea & Filtros por Categoria
 A barra de pesquisa no topo filtra todo o catálogo em tempo real enquanto o usuário digita, ignorando maiúsculas e acentos (`normalize('NFD')`), enquanto o menu lateral permite alternar entre **Início**, **Minha Lista**, **Animes**, **Filmes** e **Séries**.
 
-<img width="1440" height="647" alt="image" src="https://github.com/user-attachments/assets/9a00419a-9e5b-4717-8e7b-d0fef4b132be" />
+<img width="1440" height="647" alt="image" src="https://github.com/user-attachments/assets/e3fc7ab9-0725-4244-8f4d-130746118333" />
 
 ### 5. Perfil Personalizável & Modo Visitante (Avatares em Emoji)
 Para manter a experiência leve e segura sem necessidade de criar conta ou senha, o **NexSteam** inicia automaticamente como **Visitante** com um aviso interativo no topo. Ao clicar no perfil, o usuário pode definir seu **nickname** e escolher um **avatar em emoji**, mantendo o acesso completo à **Minha Lista** mesmo sem configurar um perfil.
