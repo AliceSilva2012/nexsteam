@@ -82,6 +82,36 @@ O servidor Express expõe rotas dedicadas para abastecer o catálogo, gerenciar 
 
 ---
 
+### 🧪 Como Testar os Endpoints (`curl`)
+
+Com o servidor rodando localmente (`node server.js`), você pode testar as rotas diretamente pelo terminal sem precisar abrir o navegador:
+
+<details>
+<summary><b>⚡️ Ver comandos <code>curl</code> para testar a API</b></summary>
+
+```bash
+# 1. Listar o catálogo (Wikipedia + TVMaze)
+curl http://localhost:3000/api/filmes
+
+# 2. Listar todos os favoritos salvos
+curl http://localhost:3000/api/favoritos
+
+# 3. Adicionar um título à Minha Lista
+curl -X POST http://localhost:3000/api/favoritos \
+  -H "Content-Type: application/json" \
+  -d '{"id": 1, "titulo": "Exemplo de Filme", "imagem": "[https://exemplo.com/capa.jpg](https://exemplo.com/capa.jpg)"}'
+
+# 4. Remover um título pelo ID
+curl -X DELETE http://localhost:3000/api/favoritos/1
+
+# 5. Traduzir uma sinopse para português
+curl -X POST http://localhost:3000/api/traduzir \
+  -H "Content-Type: application/json" \
+  -d '{"texto": "A young hero discovers his powers."}'
+```
+
+---
+
 ## 📸 Demonstração das Funcionalidades
 
 ### 1. Catálogo Dinâmico & Banner Hero
