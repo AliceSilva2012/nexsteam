@@ -203,6 +203,17 @@ Caso queira clonar o projeto e rodar o código diretamente na sua máquina, siga
 - **APIs Externas:** Wikipedia REST API, TVMaze API e MyMemory Translation API.
 - **Git & GitHub:** Versionamento de código e organização do repositório.
 
+| Categoria | Tecnologias |
+|---|---|
+| **Back-end** | Node.js, Express.js |
+| **Front-end** | HTML5, CSS3, JavaScript (ES6+) |
+| **APIs Externas** | Wikipedia REST API, TVMaze API, MyMemory API |
+| **Persistência** | JSON, Node.js `fs`, `localStorage` |
+| **Integração** | Fetch API, REST, YouTube Embed |
+| **Versionamento & Deploy** | Git, GitHub, Vercel |
+
+---
+
 ## 🤝 Desenvolvimento & Mentoria com IA
 
 Este projeto foi desenvolvido com o auxílio do **Google Gemini Pro**, atuando como tutor técnico e *pair programmer* durante a construção da arquitetura full-stack, integração das APIs REST, depuração de código e configuração de deploy serverless na Vercel.
