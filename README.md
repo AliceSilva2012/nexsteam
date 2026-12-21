@@ -109,6 +109,7 @@ curl -X POST http://localhost:3000/api/traduzir \
   -H "Content-Type: application/json" \
   -d '{"texto": "A young hero discovers his powers."}'
 ```
+</details>
 
 ---
 
