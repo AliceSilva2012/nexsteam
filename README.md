@@ -80,14 +80,12 @@ O servidor Express expõe rotas dedicadas para abastecer o catálogo, gerenciar 
 | `DELETE` | `/api/favoritos/:id` | Remove um título específico pelo `id` e atualiza o `favoritos.json`. | Params: `id` numérico |
 | `POST` | `/api/traduzir` | Envia a sinopse em inglês para a MyMemory API e devolve a tradução em `pt-BR`. | Body: `{ texto }` → `{ traducao }` |
 
----
-
 ### 🧪 Como Testar os Endpoints (`curl`)
 
 Com o servidor rodando localmente (`node server.js`), você pode testar as rotas diretamente pelo terminal sem precisar abrir o navegador:
 
 <details>
-<summary><b>⚡️ Ver comandos <code>curl</code> para testar a API</b></summary>
+<summary><b>⚡️ Ver comandos <code>curl</code> para testar a API</b></summary><br>
 
 ```bash
 # 1. Listar o catálogo (Wikipedia + TVMaze)
@@ -99,7 +97,7 @@ curl http://localhost:3000/api/favoritos
 # 3. Adicionar um título à Minha Lista
 curl -X POST http://localhost:3000/api/favoritos \
   -H "Content-Type: application/json" \
-  -d '{"id": 1, "titulo": "Exemplo de Filme", "imagem": "[https://exemplo.com/capa.jpg](https://exemplo.com/capa.jpg)"}'
+  -d '{"id": 1, "titulo": "Exemplo de Filme", "imagem": "https://exemplo.com/capa.jpg"}'
 
 # 4. Remover um título pelo ID
 curl -X DELETE http://localhost:3000/api/favoritos/1
@@ -109,6 +107,7 @@ curl -X POST http://localhost:3000/api/traduzir \
   -H "Content-Type: application/json" \
   -d '{"texto": "A young hero discovers his powers."}'
 ```
+
 </details>
 
 ---
