@@ -68,50 +68,6 @@ flowchart LR
 
 ---
 
-## 🔌 Endpoints da API REST
-
-O servidor Express expõe rotas dedicadas para abastecer o catálogo, gerenciar a persistência de favoritos e traduzir sinopses sob demanda:
-
-| Método | Rota | Descrição | Corpo / Retorno |
-| :--- | :--- | :--- | :--- |
-| `GET` | `/api/filmes` | Busca títulos na Wikipedia e TVMaze (com cache em memória) e retorna as seções organizadas. | `JSON` (Array de seções e itens) |
-| `GET` | `/api/favoritos` | Lê e retorna todos os títulos salvos em `favoritos.json`. | `JSON` (Array de favoritos) |
-| `POST` | `/api/favoritos` | Adiciona um novo título à `Minha Lista` e grava no disco via `fs`. | Body: `{ id, titulo, imagem, ... }` |
-| `DELETE` | `/api/favoritos/:id` | Remove um título específico pelo `id` e atualiza o `favoritos.json`. | Params: `id` numérico |
-| `POST` | `/api/traduzir` | Envia a sinopse em inglês para a MyMemory API e devolve a tradução em `pt-BR`. | Body: `{ texto }` → `{ traducao }` |
-
-### 🧪 Como Testar os Endpoints (`curl`)
-
-Com o servidor rodando localmente (`node server.js`), você pode testar as rotas diretamente pelo terminal sem precisar abrir o navegador:
-
-<details>
-<summary><b>⚡️ Ver comandos <code>curl</code> para testar a API</b></summary>
-
-```bash
-# 1. Listar o catálogo (Wikipedia + TVMaze)
-curl http://localhost:3000/api/filmes
-
-# 2. Listar todos os favoritos salvos
-curl http://localhost:3000/api/favoritos
-
-# 3. Adicionar um título à Minha Lista
-curl -X POST http://localhost:3000/api/favoritos \
-  -H "Content-Type: application/json" \
-  -d '{"id": 1, "titulo": "Exemplo de Filme", "imagem": "https://exemplo.com/capa.jpg"}'
-
-# 4. Remover um título pelo ID
-curl -X DELETE http://localhost:3000/api/favoritos/1
-
-# 5. Traduzir uma sinopse para português
-curl -X POST http://localhost:3000/api/traduzir \
-  -H "Content-Type: application/json" \
-  -d '{"texto": "A young hero discovers his powers."}'
-```
-
-</details>
-
----
-
 ## 📸 Demonstração das Funcionalidades
 
 ### 1. Catálogo Dinâmico & Banner Hero
@@ -187,6 +143,48 @@ Caso queira clonar o projeto e rodar o código diretamente na sua máquina, siga
    ```text
    http://localhost:3000
    ```
+
+## 🔌 Endpoints da API REST
+
+O servidor Express expõe rotas dedicadas para abastecer o catálogo, gerenciar a persistência de favoritos e traduzir sinopses sob demanda:
+
+| Método | Rota | Descrição | Corpo / Retorno |
+| :--- | :--- | :--- | :--- |
+| `GET` | `/api/filmes` | Busca títulos na Wikipedia e TVMaze (com cache em memória) e retorna as seções organizadas. | `JSON` (Array de seções e itens) |
+| `GET` | `/api/favoritos` | Lê e retorna todos os títulos salvos em `favoritos.json`. | `JSON` (Array de favoritos) |
+| `POST` | `/api/favoritos` | Adiciona um novo título à `Minha Lista` e grava no disco via `fs`. | Body: `{ id, titulo, imagem, ... }` |
+| `DELETE` | `/api/favoritos/:id` | Remove um título específico pelo `id` e atualiza o `favoritos.json`. | Params: `id` numérico |
+| `POST` | `/api/traduzir` | Envia a sinopse em inglês para a MyMemory API e devolve a tradução em `pt-BR`. | Body: `{ texto }` → `{ traducao }` |
+
+### 🧪 Como Testar os Endpoints (`curl`)
+
+Com o servidor rodando localmente (`node server.js`), você pode testar as rotas diretamente pelo terminal sem precisar abrir o navegador:
+
+<details>
+<summary><b>⚡️ Ver comandos <code>curl</code> para testar a API</b></summary>
+
+```bash
+# 1. Listar o catálogo (Wikipedia + TVMaze)
+curl http://localhost:3000/api/filmes
+
+# 2. Listar todos os favoritos salvos
+curl http://localhost:3000/api/favoritos
+
+# 3. Adicionar um título à Minha Lista
+curl -X POST http://localhost:3000/api/favoritos \
+  -H "Content-Type: application/json" \
+  -d '{"id": 1, "titulo": "Exemplo de Filme", "imagem": "https://exemplo.com/capa.jpg"}'
+
+# 4. Remover um título pelo ID
+curl -X DELETE http://localhost:3000/api/favoritos/1
+
+# 5. Traduzir uma sinopse para português
+curl -X POST http://localhost:3000/api/traduzir \
+  -H "Content-Type: application/json" \
+  -d '{"texto": "A young hero discovers his powers."}'
+```
+
+</details>
 
 ---
 
