@@ -68,6 +68,20 @@ flowchart LR
 
 ---
 
+## 🔌 Endpoints da API REST
+
+O servidor Express expõe rotas dedicadas para abastecer o catálogo, gerenciar a persistência de favoritos e traduzir sinopses sob demanda:
+
+| Método | Rota | Descrição | Corpo / Retorno |
+| :--- | :--- | :--- | :--- |
+| `GET` | `/api/filmes` | Busca títulos na Wikipedia e TVMaze (com cache em memória) e retorna as seções organizadas. | `JSON` (Array de seções e itens) |
+| `GET` | `/api/favoritos` | Lê e retorna todos os títulos salvos em `favoritos.json`. | `JSON` (Array de favoritos) |
+| `POST` | `/api/favoritos` | Adiciona um novo título à `Minha Lista` e grava no disco via `fs`. | Body: `{ id, titulo, imagem, ... }` |
+| `DELETE` | `/api/favoritos/:id` | Remove um título específico pelo `id` e atualiza o `favoritos.json`. | Params: `id` numérico |
+| `POST` | `/api/traduzir` | Envia a sinopse em inglês para a MyMemory API e devolve a tradução em `pt-BR`. | Body: `{ texto }` → `{ traducao }` |
+
+---
+
 ## 📸 Demonstração das Funcionalidades
 
 ### 1. Catálogo Dinâmico & Banner Hero
@@ -144,17 +158,7 @@ Caso queira clonar o projeto e rodar o código diretamente na sua máquina, siga
    http://localhost:3000
    ```
 
-## 🔌 Endpoints da API REST
-
-O servidor Express expõe rotas dedicadas para abastecer o catálogo, gerenciar a persistência de favoritos e traduzir sinopses sob demanda:
-
-| Método | Rota | Descrição | Corpo / Retorno |
-| :--- | :--- | :--- | :--- |
-| `GET` | `/api/filmes` | Busca títulos na Wikipedia e TVMaze (com cache em memória) e retorna as seções organizadas. | `JSON` (Array de seções e itens) |
-| `GET` | `/api/favoritos` | Lê e retorna todos os títulos salvos em `favoritos.json`. | `JSON` (Array de favoritos) |
-| `POST` | `/api/favoritos` | Adiciona um novo título à `Minha Lista` e grava no disco via `fs`. | Body: `{ id, titulo, imagem, ... }` |
-| `DELETE` | `/api/favoritos/:id` | Remove um título específico pelo `id` e atualiza o `favoritos.json`. | Params: `id` numérico |
-| `POST` | `/api/traduzir` | Envia a sinopse em inglês para a MyMemory API e devolve a tradução em `pt-BR`. | Body: `{ texto }` → `{ traducao }` |
+---
 
 ### 🧪 Como Testar os Endpoints (`curl`)
 
