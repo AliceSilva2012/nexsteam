@@ -85,7 +85,7 @@ O servidor Express expõe rotas dedicadas para abastecer o catálogo, gerenciar 
 Com o servidor rodando localmente (`node server.js`), você pode testar as rotas diretamente pelo terminal sem precisar abrir o navegador:
 
 <details>
-<summary><b>⚡️ Ver comandos <code>curl</code> para testar a API</b></summary><br>
+<summary><b>⚡️ Ver comandos <code>curl</code> para testar a API</b></summary>
 
 ```bash
 # 1. Listar o catálogo (Wikipedia + TVMaze)
