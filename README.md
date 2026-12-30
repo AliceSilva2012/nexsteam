@@ -27,6 +27,15 @@ A aplicação reúne filmes, séries, desenhos, animes e animações em uma só 
 
 ---
 
+## 🌎 Teste meu projeto no seu navegador!
+
+- **🔗 NexSteam:** [VEJA ESTE PROJETO NO SEU NAVEGADOR!](https://nexsteam.vercel.app)
+
+> [!TIP]
+> Quer rodar na sua máquina? Veja o passo a passo na seção [Como Executar o Projeto Localmente](#-como-executar-o-projeto-localmente) abaixo.
+
+---
+
 ## ⚙️ Funcionalidades
 
 - **Catálogo Dinâmico Multi-API:** Busca paralela (`Promise.all`) na **Wikipedia REST API** (para filmes) e na **TVMaze API** (para séries e animes), com tradução personalizada de títulos e cache em memória (`cacheCatalogo`) para carregamento instantâneo.
@@ -111,12 +120,6 @@ A barra de pesquisa no topo filtra todo o catálogo em tempo real enquanto o usu
 Para manter a experiência leve e segura sem necessidade de criar conta ou senha, o **NexSteam** inicia automaticamente como **Visitante** com um aviso interativo no topo. Ao clicar no perfil, o usuário pode definir seu **nickname** e escolher um **avatar em emoji**, mantendo o acesso completo à **Minha Lista** mesmo sem configurar um perfil.
 
 <img width="1439" height="518" alt="image" src="https://github.com/user-attachments/assets/40082b8a-81d4-4bcb-840e-40f3d443d097" />
-
----
-
-## 🌎 Teste meu projeto no seu navegador!
-
-- **🔗 NexSteam:** [VEJA ESTE PROJETO NO SEU NAVEGADOR!](https://nexsteam.vercel.app)
 
 ---
 
