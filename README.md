@@ -15,6 +15,17 @@
 ![Google Gemini](https://img.shields.io/badge/Google%20Gemini%20Pro-8E75B2?style=for-the-badge&logo=googlegemini&logoColor=white)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
 
+<p align="center">
+  <a href="#-sobre-o-projeto">Sobre o projeto</a> ·
+  <a href="#%EF%B8%8F-funcionalidades">Funcionalidades</a> ·
+  <a href="#-fluxo-da-arquitetura">Arquitetura</a> ·
+  <a href="#-endpoints-da-api-rest">Endpoints</a> ·
+  <a href="#-demonstração-das-funcionalidades">Demonstração das funcionalidades</a> ·
+  <a href="#-como-executar-o-projeto-localmente">Como Executar o projeto localmente</a> ·
+  <a href="#-estrutura-de-arquivos">Estrutura</a> ·
+  <a href="#-licença">Licença</a>
+</p>
+
 > Uma plataforma de streaming full-stack desenvolvida com **Node.js** e **Express.js**, integrando múltiplas APIs externas para montagem de catálogo dinâmico, player de trailers em modais, tradução de sinopses sob demanda, perfil personalizável, modo visitante e persistência de favoritos em JSON (`+ Minha lista`).
 
 ---
