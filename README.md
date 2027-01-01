@@ -218,16 +218,7 @@ curl -X POST http://localhost:3000/api/traduzir \
 - **HTML5 & CSS3:** Layout responsivo com Flexbox, degradês lineares (`linear-gradient`), animações (`@keyframes`) e tema escuro.
 - **APIs Externas:** Wikipedia REST API, TVMaze API e MyMemory Translation API.
 - **Git & GitHub:** Versionamento de código e organização do repositório.
-
-| Categoria | Tecnologias |
-|---|---|
-| **Back-end** | Node.js, Express.js |
-| **Front-end** | HTML5, CSS3, JavaScript (ES6+) |
-| **APIs Externas** | Wikipedia REST API, TVMaze API, MyMemory API |
-| **Persistência** | JSON, Node.js `fs`, `localStorage` |
-| **Integração** | Fetch API, REST, YouTube Embed |
-| **Versionamento & Deploy** | Git, GitHub, Vercel |
-
+  
 ---
 
 ## 🤝 Desenvolvimento & Mentoria com IA
